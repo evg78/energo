@@ -3,81 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Расход энергии</title>
+<title>Электрик+</title>
 <style>
-:root{--bg:#f2f4f7;--card:#fff;--ink:#16202c;--mute:#6a7686;--line:#dfe4ea;--acc:#1f3a5f;--acc2:#ffc83d;--ok:#1d7a4a;--warn:#b5651d;--field:#f7f9fb}
-@media (prefers-color-scheme:dark){:root{--bg:#0f141a;--card:#18202a;--ink:#e8edf3;--mute:#93a1b2;--line:#2a3542;--acc:#7fb0ff;--acc2:#ffc83d;--ok:#5fd19a;--warn:#f0a35e;--field:#121921}}
+:root{--bg:#f2f4f7;--card:#fff;--ink:#16202c;--mute:#6a7686;--line:#dfe4ea;--acc:#1f3a5f;--onacc:#fff;--acc2:#ffc83d;--ok:#1d7a4a;--okbg:#dff3e6;--warn:#9a5a00;--warnbg:#fff1d6;--bad:#b3261e;--badbg:#fadbd8;--field:#f7f9fb;--nav:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141a;--card:#18202a;--ink:#e8edf3;--mute:#93a1b2;--line:#2a3542;--acc:#7fb0ff;--onacc:#0f141a;--ok:#5fd19a;--okbg:#173527;--warn:#f0b25e;--warnbg:#3a2c14;--bad:#ff8a80;--badbg:#3d1c1a;--field:#121921;--nav:#151c25}}
+:root[data-theme="dark"]{--bg:#0f141a;--card:#18202a;--ink:#e8edf3;--mute:#93a1b2;--line:#2a3542;--acc:#7fb0ff;--onacc:#0f141a;--ok:#5fd19a;--okbg:#173527;--warn:#f0b25e;--warnbg:#3a2c14;--bad:#ff8a80;--badbg:#3d1c1a;--field:#121921;--nav:#151c25}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Roboto,sans-serif}
-header{background:#1f3a5f;color:#fff;padding:14px 16px 12px;display:flex;align-items:center;gap:10px}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.4 system-ui,-apple-system,Roboto,sans-serif;padding-bottom:70px}
+header{background:#1f3a5f;color:#fff;padding:14px 16px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
 header h1{font-size:19px;margin:0;font-weight:600;flex:1}
 header .bolt{color:var(--acc2);font-size:22px}
 header button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:14px}
-main{padding:12px 12px 40px;max-width:560px;margin:0 auto}
+main{padding:12px 12px 20px;max-width:600px;margin:0 auto}
+.tab{display:none}.tab.on{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);border-top:1px solid var(--line);display:flex;z-index:6}
+nav button{flex:1;border:0;background:transparent;color:var(--mute);padding:8px 2px 10px;font-size:12px}
+nav button i{display:block;font-style:normal;font-size:21px;line-height:1.2}
+nav button.on{color:var(--acc);font-weight:600}
 .card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
 .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 10px;font-weight:600}
 .seg{display:flex;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:3px}
-.seg button{flex:1;border:0;background:transparent;color:var(--ink);padding:10px 4px;border-radius:9px;font-size:15px}
-.seg button.on{background:var(--acc);color:#fff;font-weight:600}
-@media (prefers-color-scheme:dark){.seg button.on{color:#0f141a}}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);padding:9px 4px;border-radius:9px;font-size:14px}
+.seg button.on{background:var(--acc);color:var(--onacc);font-weight:600}
 .row{display:flex;gap:10px;margin-top:10px}
 .row>label{flex:1;min-width:0}
 label span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
-input{width:100%;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);outline:none}
-input:focus{border-color:var(--acc)}
+input,select,textarea{width:100%;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);outline:none;font-family:inherit}
+textarea{font-size:15px;min-height:60px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:20px;padding:6px 11px;font-size:13px}
 .chip.on{border-color:var(--acc);color:var(--acc);font-weight:600}
-.btn{border:0;border-radius:11px;padding:11px 14px;font-size:15px;background:var(--acc);color:#fff;font-weight:600}
-@media (prefers-color-scheme:dark){.btn{color:#0f141a}}
+.btn{border:0;border-radius:11px;padding:11px 12px;font-size:15px;background:var(--acc);color:var(--onacc);font-weight:600}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.btn.danger{background:transparent;border:1px solid var(--bad);color:var(--bad);font-weight:500}
 .hint{font-size:13px;color:var(--mute);margin-top:8px}
 .warn{font-size:13px;color:var(--warn);margin-top:8px}
 .big{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
-.big b{font-size:34px;font-variant-numeric:tabular-nums}
+.big b{font-size:32px;font-variant-numeric:tabular-nums}
 .big small{color:var(--mute)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line);font-size:15px}
+th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line);font-size:15px}
 th{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase}
 td:first-child,th:first-child{text-align:left}
 tr:last-child td{border-bottom:0}
 .money{color:var(--ok);font-weight:600}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--mute)}
+.kv b{text-align:right;font-variant-numeric:tabular-nums}
+.verdict{border-radius:11px;padding:10px 12px;margin-top:10px;font-weight:600;font-size:15px}
+.v0{background:var(--okbg);color:var(--ok)}.v1{background:var(--warnbg);color:var(--warn)}.v2{background:var(--badbg);color:var(--bad)}
+.verdict small{display:block;font-weight:400;margin-top:3px;font-size:13px}
+.badge{display:inline-block;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:600}
 .list .item{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
 .list .item:last-child{border-bottom:0}
-.list .item div{flex:1;min-width:0}
+.list .item>div{flex:1;min-width:0}
 .list .item b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .list .item small{color:var(--mute)}
 .x{border:0;background:transparent;color:var(--mute);font-size:20px;padding:4px 8px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .modal.show{display:flex}
-.sheet{background:var(--card);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:16px;max-height:85vh;overflow:auto}
+.sheet{background:var(--card);width:100%;max-width:600px;border-radius:18px 18px 0 0;padding:16px;max-height:88vh;overflow:auto}
 .sheet h3{margin:0 0 6px;font-size:17px}
 .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:11px;padding:11px 12px;margin-top:8px;font-size:14px}
 .opt b{float:right;color:var(--ok);margin-left:8px}
-.actions{display:flex;gap:8px;margin-top:12px}
-.actions .btn{flex:1}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.actions .btn{flex:1;min-width:30%}
+details.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+details.tool summary{list-style:none;padding:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+details.tool summary::-webkit-details-marker{display:none}
+details.tool summary::after{content:"›";margin-left:auto;color:var(--mute);font-size:22px;transition:transform .2s}
+details.tool[open] summary::after{transform:rotate(90deg)}
+details.tool .body{padding:0 14px 14px}
+.out{margin-top:10px;background:var(--field);border-radius:10px;padding:4px 12px}
+.ref td,.ref th{font-size:13px;text-align:left;vertical-align:top}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .25s;z-index:20;pointer-events:none;max-width:90%}
+.toast.show{opacity:.95}
+.sub{font-weight:600;font-size:14px;margin:14px 0 2px}
 </style>
 </head>
 <body>
-<header><span class="bolt">⚡</span><h1>Расход энергии</h1><button id="btnList">Сохранённые</button></header>
+<header><span class="bolt">⚡</span><h1 id="hTitle">Электрик+</h1><button id="btnSettings" aria-label="Настройки">⚙</button></header>
 <main>
 
+<!-- =============== ВКЛАДКА 1: РАСХОД И КАБЕЛЬ =============== -->
+<section class="tab" id="tab-calc">
 <div class="card">
   <h2>Сеть</h2>
-  <div class="seg" id="segPhase">
-    <button data-v="1">Однофазный</button>
-    <button data-v="3">Трёхфазный</button>
-  </div>
-  <div class="row">
-    <label><span id="lblU">Напряжение, В</span><input id="U" inputmode="decimal"></label>
-  </div>
+  <div class="seg" id="segPhase"><button data-v="1">Однофазный</button><button data-v="3">Трёхфазный</button></div>
+  <div class="row"><label><span id="lblU">Напряжение, В</span><input id="U" inputmode="decimal"></label></div>
   <div class="hint" id="hintU"></div>
 </div>
 
 <div class="card">
   <h2>Ток</h2>
-  <div class="row" id="rowI">
-    <label id="wL1"><span id="lblI1">L1, А</span><input id="I1" inputmode="decimal" placeholder="0"></label>
+  <div class="row">
+    <label><span id="lblI1">L1, А</span><input id="I1" inputmode="decimal" placeholder="0"></label>
     <label id="wL2"><span>L2, А</span><input id="I2" inputmode="decimal" placeholder="= L1"></label>
     <label id="wL3"><span>L3, А</span><input id="I3" inputmode="decimal" placeholder="= L1"></label>
   </div>
@@ -93,9 +116,7 @@ tr:last-child td{border-bottom:0}
     <button class="chip" data-v="0.85">Двигатели 0,85</button>
     <button class="chip" data-v="0.75">Недогруж. двигатели 0,75</button>
   </div>
-  <div class="row">
-    <label><span>cos φ</span><input id="cos" inputmode="decimal"></label>
-  </div>
+  <div class="row"><label><span>cos φ</span><input id="cos" inputmode="decimal"></label></div>
 </div>
 
 <div class="card">
@@ -104,44 +125,366 @@ tr:last-child td{border-bottom:0}
     <label><span>Часов в сутки</span><input id="hours" inputmode="decimal"></label>
     <label><span>Дней в месяц</span><input id="days" inputmode="decimal"></label>
   </div>
-  <div class="row">
-    <label><span>Тариф, сум за кВт·ч</span><input id="tariff" inputmode="decimal"></label>
-  </div>
+  <div class="row"><label><span>Тариф, сум за кВт·ч</span><input id="tariff" inputmode="decimal"></label></div>
   <div class="row"><button class="btn ghost" id="btnTariff" style="flex:1">🔎 Найти тариф в интернете</button></div>
   <div class="hint" id="hintT"></div>
 </div>
 
 <div class="card">
-  <h2>Результат</h2>
+  <h2>Потребление</h2>
   <div class="big"><b id="rP">0</b><small>кВт активной мощности</small></div>
   <div class="hint" id="rS" style="margin:0 0 8px"></div>
-  <table>
-    <thead><tr><th>Период</th><th>кВт·ч</th><th>Сумма, сум</th></tr></thead>
-    <tbody id="rT"></tbody>
-  </table>
-  <div class="actions">
+  <table><thead><tr><th>Период</th><th>кВт·ч</th><th>Сумма, сум</th></tr></thead><tbody id="rT"></tbody></table>
+</div>
+
+<div class="card">
+  <h2>Подбор сечения кабеля</h2>
+  <div class="hint" style="margin-top:0" id="cI"></div>
+  <div class="seg" id="segMat" style="margin-top:10px"><button data-v="cu">Медь</button><button data-v="al">Алюминий</button></div>
+  <div class="row"><label><span>Способ прокладки</span>
+    <select id="cLay">
+      <option value="air">Кабель открыто, в воздухе, на лотке</option>
+      <option value="ground">Кабель в земле</option>
+      <option value="pipe">Провода (одножильные) в трубе, коробе</option>
+    </select></label></div>
+  <div class="row">
+    <label><span>Длина линии, м</span><input id="cLen" inputmode="decimal"></label>
+    <label><span>Допустимое ΔU, %</span><input id="cDrop" inputmode="decimal"></label>
+  </div>
+  <div class="chips" id="chipsDrop">
+    <button class="chip" data-v="2.5">2,5 % освещение</button>
+    <button class="chip" data-v="4">4 %</button>
+    <button class="chip" data-v="5">5 % силовые</button>
+  </div>
+  <div id="cOut"></div>
+</div>
+
+<div class="card">
+  <div class="actions" style="margin-top:0">
     <button class="btn ghost" id="btnSave">💾 Сохранить</button>
-    <button class="btn" id="btnShare">📤 Отправить</button>
+    <button class="btn ghost" id="btnList">📋 Список</button>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="btnCalcPdf">📄 PDF</button>
+    <button class="btn" id="btnCalcTg">✈ В Telegram</button>
+  </div>
+</div>
+<div class="hint" style="text-align:center">3 фазы: P = U<sub>л</sub>/√3 × (I1+I2+I3) × cos φ · 1 фаза: P = U × I × cos φ<br>Сечение — по длительно допустимому току (ПУЭ, табл. 1.3.4–1.3.7) и по потере напряжения.</div>
+</section>
+
+<!-- =============== ВКЛАДКА 2: ДВИГАТЕЛЬ =============== -->
+<section class="tab" id="tab-motor">
+<div class="seg" id="segMotor" style="margin-bottom:12px"><button data-v="form">Новый замер</button><button data-v="log">Журнал</button></div>
+
+<div id="motorForm">
+<div class="card">
+  <h2>Объект</h2>
+  <div class="row">
+    <label><span>Дата</span><input id="m_date" type="date"></label>
+    <label><span>Инв. №</span><input id="m_inv"></label>
+  </div>
+  <div class="row"><label><span>Объект (станок, участок)</span><input id="m_object" list="objList" placeholder="Например: RCi02 №7, привод главного вала"></label></div>
+  <datalist id="objList"></datalist>
+  <div class="row"><label><span>Двигатель (тип, марка)</span><input id="m_motor" placeholder="Например: АИР132M4 / Siemens 1LE1"></label></div>
+  <div class="row">
+    <label><span>P, кВт</span><input id="m_P" inputmode="decimal"></label>
+    <label><span>U ном, В</span><input id="m_U" inputmode="decimal"></label>
+    <label><span>Схема</span><select id="m_conn"><option value="Y">Звезда Y</option><option value="D">Треугольник Δ</option><option value="?">—</option></select></label>
+  </div>
+  <div class="row">
+    <label><span>t обмотки, °C</span><input id="m_temp" inputmode="decimal" placeholder="20"></label>
+    <label><span>Кто проводил</span><input id="m_who"></label>
   </div>
 </div>
 
-<div class="hint" style="text-align:center">Трёхфазная сеть: P = U<sub>л</sub>/√3 × (I1+I2+I3) × cos φ<br>Однофазная: P = U × I × cos φ</div>
+<div class="card">
+  <h2>Омическое сопротивление обмоток</h2>
+  <div class="seg" id="segWmode"><button data-v="phase">Фазные U, V, W</button><button data-v="line">Линейные UV, VW, WU</button></div>
+  <div class="row">
+    <label><span id="lw1">U, Ом</span><input id="m_w1" inputmode="decimal"></label>
+    <label><span id="lw2">V, Ом</span><input id="m_w2" inputmode="decimal"></label>
+    <label><span id="lw3">W, Ом</span><input id="m_w3" inputmode="decimal"></label>
+  </div>
+  <div class="row"><label><span>Эталон (паспорт / прошлый замер при 20 °C), Ом — необязательно</span><input id="m_wRef" inputmode="decimal"></label></div>
+  <div id="wOut"></div>
+  <div class="hint">Мерить после остывания, щупы на очищенные клеммы. Малые сопротивления (&lt; 1 Ом) — миллиомметром или мостом, обычный тестер врёт на сопротивлении щупов.</div>
+</div>
+
+<div class="card">
+  <h2>Сопротивление изоляции (мегомметр)</h2>
+  <div class="chips" id="chipsMV">
+    <button class="chip" data-v="500">500 В</button><button class="chip" data-v="1000">1000 В</button><button class="chip" data-v="2500">2500 В</button>
+  </div>
+  <div class="hint" id="mvHint"></div>
+  <div class="sub">Фаза — корпус, МОм</div>
+  <div class="row">
+    <label><span>U</span><input id="m_iU" inputmode="decimal"></label>
+    <label><span>V</span><input id="m_iV" inputmode="decimal"></label>
+    <label><span>W</span><input id="m_iW" inputmode="decimal"></label>
+  </div>
+  <div class="hint">Если обмотки соединены внутри (3 вывода) — заполните только U.</div>
+  <div class="sub">Между фазами, МОм — необязательно</div>
+  <div class="row">
+    <label><span>U–V</span><input id="m_iUV" inputmode="decimal"></label>
+    <label><span>V–W</span><input id="m_iVW" inputmode="decimal"></label>
+    <label><span>W–U</span><input id="m_iWU" inputmode="decimal"></label>
+  </div>
+  <div class="sub">Коэффициент абсорбции — необязательно</div>
+  <div class="row">
+    <label><span>R15 (через 15 с), МОм</span><input id="m_r15" inputmode="decimal"></label>
+    <label><span>R60 (через 60 с), МОм</span><input id="m_r60" inputmode="decimal"></label>
+  </div>
+  <div id="iOut"></div>
+  <div class="hint">Значение «больше предела прибора» вводите как предел (например 2000).</div>
+</div>
+
+<div class="card">
+  <h2>Заключение</h2>
+  <div id="mVerdict"></div>
+  <div class="row"><label><span>Примечание</span><textarea id="m_note" placeholder="Что сделано, состояние подшипников, клеммника и т.д."></textarea></label></div>
+  <div class="actions">
+    <button class="btn" id="mSave">💾 Сохранить в журнал</button>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="mPdf">📄 PDF</button>
+    <button class="btn ghost" id="mTg">✈ Telegram</button>
+    <button class="btn ghost" id="mClear">Очистить</button>
+  </div>
+  <div class="hint" id="mEditing"></div>
+</div>
+</div>
+
+<div id="motorLog" style="display:none">
+<div class="card">
+  <div class="row" style="margin-top:0"><label><span>Поиск</span><input id="logQ" placeholder="Объект, двигатель, инв. №"></label></div>
+  <div class="row">
+    <label><span>Объект</span><select id="logObj"></select></label>
+    <label><span>Состояние</span><select id="logLvl"><option value="">Все</option><option value="0">Годен</option><option value="1">Внимание</option><option value="2">Не годен</option></select></label>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="logPdf">📄 PDF</button>
+    <button class="btn ghost" id="logCsv">📊 Excel (CSV)</button>
+    <button class="btn" id="logTg">✈ Telegram</button>
+  </div>
+</div>
+<div class="card"><div class="hint" id="logCount" style="margin-top:0"></div><div class="list" id="logList"></div></div>
+</div>
+</section>
+
+<!-- =============== ВКЛАДКА 3: ИНСТРУМЕНТЫ =============== -->
+<section class="tab" id="tab-tools">
+
+<details class="tool"><summary>🔢 Закон Ома и мощность</summary><div class="body">
+  <div class="hint" style="margin-top:0">Введите любые две величины — остальные посчитаются.</div>
+  <div class="row"><label><span>U, В</span><input id="o_U" inputmode="decimal"></label><label><span>I, А</span><input id="o_I" inputmode="decimal"></label></div>
+  <div class="row"><label><span>R, Ом</span><input id="o_R" inputmode="decimal"></label><label><span>P, Вт</span><input id="o_P" inputmode="decimal"></label></div>
+  <div class="out" id="o_out"></div>
+  <div class="actions"><button class="btn ghost" id="o_clr">Очистить</button></div>
+</div></details>
+
+<details class="tool"><summary>⚙ Ток двигателя, автомат, тепловое реле</summary><div class="body">
+  <div class="row"><label><span>P на валу, кВт</span><input id="n_P" inputmode="decimal"></label><label><span>U, В</span><input id="n_U" inputmode="decimal" value="380"></label></div>
+  <div class="row"><label><span>cos φ</span><input id="n_cos" inputmode="decimal" value="0.85"></label><label><span>КПД</span><input id="n_eta" inputmode="decimal" value="0.9"></label><label><span>Iпуск/Iном</span><input id="n_k" inputmode="decimal" value="7"></label></div>
+  <div class="hint">Точные cos φ, КПД и кратность пускового тока — на шильдике двигателя.</div>
+  <div class="out" id="n_out"></div>
+</div></details>
+
+<details class="tool"><summary>🔌 Конденсаторы: 3-фазный двигатель в сеть 220 В</summary><div class="body">
+  <div class="row"><label><span>P двигателя, кВт</span><input id="k_P" inputmode="decimal"></label><label><span>Схема</span><select id="k_conn"><option value="D">Треугольник Δ</option><option value="Y">Звезда Y</option></select></label></div>
+  <div class="row"><label><span>cos φ</span><input id="k_cos" inputmode="decimal" value="0.85"></label><label><span>КПД</span><input id="k_eta" inputmode="decimal" value="0.85"></label></div>
+  <div class="out" id="k_out"></div>
+  <div class="hint">Двигатель отдаст ~50–70 % мощности. Пусковые конденсаторы отключать сразу после разгона (кнопка без фиксации или реле). Конденсаторы — не ниже 400 В переменного, лучше 450 В, типа СВВ/CBB60/МБГО.</div>
+</div></details>
+
+<details class="tool"><summary>📉 Компенсация реактивной мощности</summary><div class="body">
+  <div class="row"><label><span>Активная P, кВт</span><input id="q_P" inputmode="decimal"></label></div>
+  <div class="row"><label><span>cos φ сейчас</span><input id="q_c1" inputmode="decimal" value="0.75"></label><label><span>cos φ нужно</span><input id="q_c2" inputmode="decimal" value="0.95"></label></div>
+  <div class="out" id="q_out"></div>
+</div></details>
+
+<details class="tool"><summary>📐 Падение напряжения в линии</summary><div class="body">
+  <div class="row"><label><span>Ток, А</span><input id="d_I" inputmode="decimal"></label><label><span>Длина, м</span><input id="d_L" inputmode="decimal"></label></div>
+  <div class="row"><label><span>Сечение, мм²</span><select id="d_S"></select></label><label><span>Материал</span><select id="d_M"><option value="cu">Медь</option><option value="al">Алюминий</option></select></label></div>
+  <div class="row"><label><span>Сеть</span><select id="d_ph"><option value="3">3 фазы 380 В</option><option value="1">1 фаза 220 В</option></select></label><label><span>cos φ</span><input id="d_cos" inputmode="decimal" value="0.85"></label></div>
+  <div class="out" id="d_out"></div>
+</div></details>
+
+<details class="tool"><summary>🔁 Переводчик единиц</summary><div class="body">
+  <div class="row"><label><span>кВт</span><input id="u_kw" inputmode="decimal"></label><label><span>л.с.</span><input id="u_hp" inputmode="decimal"></label></div>
+  <div class="row"><label><span>кВА</span><input id="u_kva" inputmode="decimal"></label><label><span>cos φ</span><input id="u_cos" inputmode="decimal" value="0.8"></label></div>
+  <div class="out" id="u_out"></div>
+  <div class="row"><label><span>Сечение по диаметру жилы, мм</span><input id="u_dia" inputmode="decimal"></label></div>
+  <div class="out" id="u_out2"></div>
+</div></details>
+
+<details class="tool"><summary>📚 Справочник</summary><div class="body">
+  <div class="sub">Номиналы автоматов, А</div>
+  <div class="hint" style="margin-top:2px">6 · 10 · 16 · 20 · 25 · 32 · 40 · 50 · 63 · 80 · 100 · 125 · 160 · 200 · 250 · 315 · 400 · 500 · 630</div>
+  <div class="sub">Характеристики расцепителя</div>
+  <table class="ref"><tr><th>Тип</th><th>Срабатывает при</th><th>Для чего</th></tr>
+  <tr><td>B</td><td>3–5 × In</td><td>освещение, розетки, длинные линии</td></tr>
+  <tr><td>C</td><td>5–10 × In</td><td>общая нагрузка, небольшие двигатели</td></tr>
+  <tr><td>D</td><td>10–20 × In</td><td>двигатели с тяжёлым пуском, трансформаторы</td></tr></table>
+  <div class="sub">Цвета проводов (ПУЭ / IEC)</div>
+  <table class="ref"><tr><td>L1 / L2 / L3</td><td>коричневый / чёрный / серый (старые: жёлтый / зелёный / красный)</td></tr>
+  <tr><td>N — ноль рабочий</td><td>синий (голубой)</td></tr>
+  <tr><td>PE — защитный</td><td>жёлто-зелёный</td></tr></table>
+  <div class="sub">Степень защиты IP</div>
+  <table class="ref"><tr><th>1-я цифра (пыль, твёрдые)</th><th>2-я цифра (вода)</th></tr>
+  <tr><td>0 — нет защиты</td><td>0 — нет защиты</td></tr>
+  <tr><td>2 — пальцы, ≥ 12,5 мм</td><td>1 — вертикальные капли</td></tr>
+  <tr><td>3 — инструмент, ≥ 2,5 мм</td><td>3 — дождь под углом до 60°</td></tr>
+  <tr><td>4 — проволока, ≥ 1 мм</td><td>4 — брызги со всех сторон</td></tr>
+  <tr><td>5 — пылезащищённое</td><td>5 — струи воды</td></tr>
+  <tr><td>6 — пыленепроницаемое</td><td>6 — сильные струи; 7 — погружение до 1 м; 8 — длительное погружение</td></tr></table>
+  <div class="sub">Нормы сопротивления изоляции (до 1 кВ)</div>
+  <table class="ref"><tr><td>Электродвигатели</td><td>≥ 0,5 МОм (мегомметр 500–1000 В)</td></tr>
+  <tr><td>Кабели, проводка</td><td>≥ 0,5 МОм (мегомметр 1000 В)</td></tr>
+  <tr><td>Распределительные щиты</td><td>≥ 0,5 МОм на каждую секцию</td></tr>
+  <tr><td>Коэф. абсорбции R60/R15</td><td>≥ 1,3 — изоляция сухая</td></tr></table>
+  <div class="sub">Сопротивление заземления</div>
+  <table class="ref"><tr><td>Сеть 380/220 В (TN), у источника</td><td>≤ 4 Ом</td></tr>
+  <tr><td>Повторное заземление PEN</td><td>≤ 10 Ом</td></tr>
+  <tr><td>Молниезащита</td><td>≤ 10 Ом</td></tr></table>
+  <div class="hint">Справочные данные; при спорных вопросах сверяйтесь с действующими ПУЭ/ПТЭЭП.</div>
+</div></details>
+</section>
 </main>
 
+<nav>
+  <button data-tab="calc"><i>⚡</i>Расход и кабель</button>
+  <button data-tab="motor"><i>🔧</i>Двигатель</button>
+  <button data-tab="tools"><i>🧰</i>Инструменты</button>
+</nav>
+
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
 
 <script>
+/* ================== общее ================== */
 const $=id=>document.getElementById(id);
-const num=v=>{v=String(v||'').replace(/\s/g,'').replace(',','.');const n=parseFloat(v);return isFinite(n)?n:NaN};
-const fmt=(n,d=1)=>isFinite(n)?n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const num=v=>{v=String(v==null?'':v).replace(/\s/g,'').replace(',','.').replace(/^[>≥]/,'');if(v==='∞')return Infinity;const n=parseFloat(v);return isFinite(n)?n:NaN};
+const has=v=>isFinite(num(v))||num(v)===Infinity;
+const fmt=(n,d=1)=>isFinite(n)?n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}):(n===Infinity?'∞':'—');
+const fmtS=(n)=>!isFinite(n)?(n===Infinity?'∞':'—'):Math.abs(n)>=100?fmt(n,0):Math.abs(n)>=10?fmt(n,1):fmt(n,2);
 const fmt0=n=>isFinite(n)?Math.round(n).toLocaleString('ru-RU'):'—';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ruDate=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?m[3]+'.'+m[2]+'.'+m[1]:(s||'')};
+const nowStr=()=>new Date().toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'});
+const LV=['ГОДЕН','ТРЕБУЕТ ВНИМАНИЯ','НЕ ГОДЕН'];
+const APP=window.Android;
 
-let st=Object.assign({phase:3,U:'380',I1:'',I2:'',I3:'',cos:'0.9',hours:'24',days:'30',tariff:'1100',U1:'220',U3:'380'},store.get('state',{}));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2300)}
+function openSheet(html){$('sheet').innerHTML=html;$('modal').classList.add('show');$('sheet').scrollTop=0}
+function closeSheet(){$('modal').classList.remove('show')}
+$('modal').onclick=e=>{if(e.target.id==='modal')closeSheet()};
+window.onBack=()=>{if($('modal').classList.contains('show')){closeSheet();return true}return false};
+function ask(msg,ok='Да'){return new Promise(res=>{openSheet(`<h3>${esc(msg)}</h3><div class="actions"><button class="btn ghost" id="askNo">Отмена</button><button class="btn" id="askYes">${esc(ok)}</button></div>`);$('askNo').onclick=()=>{closeSheet();res(false)};$('askYes').onclick=()=>{closeSheet();res(true)}})}
 
-function apply(){
+/* --- экспорт --- */
+let cbN=0;
+function cb(fn){const n='_cb'+(++cbN);window[n]=v=>{delete window[n];fn(v)};return n}
+function reportText(r){
+  let t=r.title+'\n'+(r.subtitle?r.subtitle+'\n':'');
+  if(r.verdict)t+='\n▶ '+r.verdict.text+'\n';
+  for(const s of r.sections){t+='\n— '+s.title+' —\n';for(const x of s.rows||[])t+=x[0]+': '+x[1]+'\n';if(s.text)t+=s.text+'\n'}
+  return t.trim();
+}
+function exportMenu(r,fname){
+  openSheet(`<h3>Экспорт</h3><div class="hint">${esc(r.title)}</div>
+  <button class="opt" id="exTgPdf">✈ PDF-файлом в Telegram</button>
+  <button class="opt" id="exTgTxt">✈ Текстом в Telegram</button>
+  <button class="opt" id="exSave">💾 Сохранить PDF на телефон</button>
+  <button class="opt" id="exShare">📤 PDF в другое приложение</button>
+  <div class="actions"><button class="btn ghost" onclick="closeSheet()">Закрыть</button></div>`);
+  const json=JSON.stringify(r);
+  $('exTgPdf').onclick=()=>{closeSheet();APP?APP.sharePdf(json,fname+'.pdf',true):toast('Только в приложении')};
+  $('exTgTxt').onclick=()=>{closeSheet();APP?APP.shareText(reportText(r),true):toast('Только в приложении')};
+  $('exShare').onclick=()=>{closeSheet();APP?APP.sharePdf(json,fname+'.pdf',false):toast('Только в приложении')};
+  $('exSave').onclick=()=>{closeSheet();if(!APP)return toast('Только в приложении');APP.savePdf(json,fname+'.pdf',cb(v=>toast(v==='OK'?'PDF сохранён':v==='CANCEL'?'Отменено':'Ошибка сохранения')))};
+}
+const fileStamp=()=>today().replace(/-/g,'');
+
+/* ================== тема и вкладки ================== */
+let settings=Object.assign({theme:'auto',tab:'calc'},store.get('settings',{}));
+function applyTheme(){if(settings.theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',settings.theme)}
+applyTheme();
+const TITLES={calc:'Расход и кабель',motor:'Проверка двигателя',tools:'Инструменты'};
+function showTab(t){settings.tab=t;store.set('settings',settings);
+  document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+t));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  $('hTitle').textContent=TITLES[t];window.scrollTo(0,0);
+  if(t==='motor'&&motorView==='log')renderLog();}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+$('btnSettings').onclick=()=>{
+  openSheet(`<h3>Настройки</h3>
+  <div class="sub">Тема оформления</div>
+  <div class="seg" id="segTheme"><button data-v="auto">Как в системе</button><button data-v="light">Светлая</button><button data-v="dark">Тёмная</button></div>
+  <div class="sub" style="margin-top:18px">Резервная копия</div>
+  <div class="hint" style="margin-top:2px">Все данные: журнал двигателей, сохранённые потребители, настройки. Сохраните копию перед сменой телефона или переустановкой.</div>
+  <button class="opt" id="bkSave">💾 Сохранить копию в файл</button>
+  <button class="opt" id="bkTg">✈ Отправить копию в Telegram</button>
+  <button class="opt" id="bkLoad">📂 Восстановить из файла</button>
+  <div class="hint" style="margin-top:16px">Электрик+ · версия 2.0</div>
+  <div class="actions"><button class="btn ghost" onclick="closeSheet()">Закрыть</button></div>`);
+  const paint=()=>document.querySelectorAll('#segTheme button').forEach(b=>b.classList.toggle('on',b.dataset.v===settings.theme));paint();
+  document.querySelectorAll('#segTheme button').forEach(b=>b.onclick=()=>{settings.theme=b.dataset.v;store.set('settings',settings);applyTheme();paint()});
+  const dump=()=>JSON.stringify({app:'elektrik-plus',ver:2,date:nowStr(),state:store.get('state',{}),list:store.get('list',[]),motors:store.get('motors',[]),settings},null,1);
+  $('bkSave').onclick=()=>{if(!APP)return toast('Только в приложении');APP.saveFile('elektrik_backup_'+fileStamp()+'.json','application/json',dump(),cb(v=>toast(v==='OK'?'Копия сохранена':v==='CANCEL'?'Отменено':'Ошибка')))};
+  $('bkTg').onclick=()=>{if(!APP)return toast('Только в приложении');APP.shareFile('elektrik_backup_'+fileStamp()+'.json','application/json',dump(),true)};
+  $('bkLoad').onclick=()=>{if(!APP)return toast('Только в приложении');APP.openFile(cb(async txt=>{
+    if(txt==='CANCEL')return;let d;try{d=JSON.parse(txt)}catch(e){return toast('Это не файл резервной копии')}
+    if(d.app!=='elektrik-plus')return toast('Это не файл резервной копии');
+    const mine=store.get('motors',[]),ids=new Set(mine.map(m=>m.id));let add=0;
+    for(const m of d.motors||[])if(!ids.has(m.id)){mine.push(m);add++}
+    mine.sort((a,b)=>(b.date||'').localeCompare(a.date||''));store.set('motors',mine);
+    const lst=store.get('list',[]),names=new Set(lst.map(x=>x.name+'|'+x.date));for(const x of d.list||[])if(!names.has(x.name+'|'+x.date))lst.push(x);store.set('list',lst);
+    closeSheet();toast('Добавлено замеров: '+add);fillObjects();if(motorView==='log')renderLog();
+  }))};
+};
+
+/* ================== ВКЛАДКА 1: расход ================== */
+let st=Object.assign({phase:3,U:'380',I1:'',I2:'',I3:'',cos:'0.9',hours:'24',days:'30',tariff:'1100',U1:'220',U3:'380',cMat:'cu',cLay:'air',cLen:'30',cDrop:'5'},store.get('state',{}));
+
+const SECT=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240];
+// Длительно допустимые токи, А (ПУЭ табл. 1.3.4–1.3.7). [1] — однофазная линия (2 жилы), [3] — трёхфазная (3 жилы)
+const T={
+ cu:{air:{1:[19,27,38,50,70,90,115,140,175,215,260,300,350,405,null],3:[19,25,35,42,55,75,95,120,145,180,220,260,305,350,null]},
+     ground:{1:[33,44,55,70,105,135,175,210,265,320,385,445,505,570,null],3:[27,38,49,60,90,115,150,180,225,275,330,385,435,500,null]},
+     pipe:{1:[19,27,38,46,70,85,115,135,185,225,275,315,360,null,null],3:[17,25,35,42,60,80,100,125,170,210,255,290,330,null,null]}},
+ al:{air:{1:[null,21,29,38,55,70,90,105,135,165,200,230,270,310,null],3:[null,19,27,32,42,60,75,90,110,140,170,200,235,270,null]},
+     ground:{1:[null,34,42,55,80,105,135,160,205,245,295,340,390,440,null],3:[null,29,38,46,70,90,115,140,175,210,255,295,335,385,null]},
+     pipe:{1:[null,20,28,36,50,60,85,100,140,175,215,245,275,null,null],3:[null,19,28,32,47,60,80,95,130,165,200,220,255,null,null]}}
+};
+const RHO={cu:0.0225,al:0.036}; // Ом·мм²/м при рабочей температуре
+const BRK=[6,10,16,20,25,32,40,50,63,80,100,125,160,200,250,315,400,500,630];
+
+function dropPct(I,L,S,mat,phase,U,cos){
+  const sin=Math.sqrt(Math.max(0,1-cos*cos)),k=phase===3?Math.sqrt(3):2,x0=0.00008;
+  const dU=k*I*L*(RHO[mat]/S*cos+x0*sin);return dU/U*100;
+}
+function cable({I,U,phase,cos,mat,lay,len,drop}){
+  const col=T[mat][lay][phase===3?3:1];
+  const In=BRK.find(b=>b>=I);
+  if(!In)return{err:'Ток больше 630 А — нужно несколько параллельных кабелей или шинопровод.'};
+  let iCur=col.findIndex(v=>v!=null&&v>=In);
+  let iDrop=-1;
+  if(len>0&&drop>0){for(let i=0;i<SECT.length;i++){if(col[i]==null)continue;if(dropPct(I,len,SECT[i],mat,phase,U,cos)<=drop){iDrop=i;break}}}else iDrop=0;
+  if(iCur<0||iDrop<0)return{In,err:'По таблице подходящего сечения нет (больше '+SECT[col.reduce((a,v,i)=>v!=null?i:a,0)]+' мм²) — проложите параллельные кабели или выберите другой материал/способ прокладки.'};
+  const i=Math.max(iCur,iDrop),S=SECT[i];
+  return{In,sCur:SECT[iCur],iDopCur:col[iCur],sDrop:len>0?SECT[iDrop]:null,S,iDop:col[i],dU:len>0?dropPct(I,len,S,mat,phase,U,cos):0,byDrop:iDrop>iCur};
+}
+function cableMark(S,mat,phase){const s=String(S).replace('.',',');
+  const pre=mat==='cu'?'ВВГнг(А)-LS':'АВВГнг(А)-LS';
+  return phase===3?`${pre} 5×${s} (L1-L2-L3-N-PE) или 4×${s} в системе TN-C`:`${pre} 3×${s} (L-N-PE)`}
+
+function applyCalc(){
   document.querySelectorAll('#segPhase button').forEach(b=>b.classList.toggle('on',+b.dataset.v===st.phase));
-  ['U','I1','I2','I3','cos','hours','days','tariff'].forEach(k=>{if(document.activeElement!==$(k))$(k).value=st[k]});
+  document.querySelectorAll('#segMat button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.cMat));
+  ['U','I1','I2','I3','cos','hours','days','tariff','cLen','cDrop','cLay'].forEach(k=>{if(document.activeElement!==$(k))$(k).value=st[k]});
   const three=st.phase===3;
   $('wL2').style.display=$('wL3').style.display=three?'':'none';
   $('lblI1').textContent=three?'L1, А':'Ток, А';
@@ -149,130 +492,377 @@ function apply(){
   $('lblU').textContent=three?'Линейное напряжение (между фазами), В':'Напряжение, В';
   $('hintU').textContent=three?'Обычно 380 В (фаза–фаза).':'Обычно 220 В (фаза–ноль).';
   document.querySelectorAll('#chipsCos .chip').forEach(c=>c.classList.toggle('on',num(c.dataset.v)===num(st.cos)));
+  document.querySelectorAll('#chipsDrop .chip').forEach(c=>c.classList.toggle('on',num(c.dataset.v)===num(st.cDrop)));
   calc();
 }
-
+let R={};
 function calc(){
   const U=num(st.U),cos=num(st.cos),h=num(st.hours),d=num(st.days),t=num(st.tariff);
-  const i1=num(st.I1)||0;
-  let P,S,warn='';
+  const i1=num(st.I1)||0;let S,Imax,warn='',cur;
   if(st.phase===3){
     const i2=st.I2===''?i1:(num(st.I2)||0),i3=st.I3===''?i1:(num(st.I3)||0);
-    const sum=i1+i2+i3;
-    S=U/Math.sqrt(3)*sum/1000;
-    const avg=sum/3,mx=Math.max(i1,i2,i3),mn=Math.min(i1,i2,i3);
-    if(avg>0&&(mx-mn)/avg>0.15)warn='⚠ Перекос токов по фазам '+fmt((mx-mn)/avg*100,0)+' % — проверь нагрузку и сеть.';
-  } else S=U*i1/1000;
-  P=S*cos;
+    const sum=i1+i2+i3;S=U/Math.sqrt(3)*sum/1000;Imax=Math.max(i1,i2,i3);cur=[i1,i2,i3];
+    const avg=sum/3,mn=Math.min(i1,i2,i3);
+    if(avg>0&&(Imax-mn)/avg>0.15)warn='⚠ Перекос токов по фазам '+fmt((Imax-mn)/avg*100,0)+' % — проверь нагрузку и сеть.';
+  }else{S=U*i1/1000;Imax=i1;cur=[i1]}
+  const P=S*cos;
   $('warnI').textContent=warn;
   $('rP').textContent=fmt(P,2);
   $('rS').textContent=isFinite(S)?'Полная мощность '+fmt(S,2)+' кВА':'';
-  const rows=[['1 час',P*1],['Сутки ('+fmt(h,0)+' ч)',P*h],['Месяц ('+fmt(d,0)+' дн.)',P*h*d],['Год',P*h*d*12]];
+  const rows=[['1 час',P],['Сутки ('+fmt(h,0)+' ч)',P*h],['Месяц ('+fmt(d,0)+' дн.)',P*h*d],['Год',P*h*d*12]];
   $('rT').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1],1)}</td><td class="money">${isFinite(t)?fmt0(r[1]*t):'—'}</td></tr>`).join('');
-  st._P=P;st._S=S;st._rows=rows;
+  // кабель
+  const len=num(st.cLen),drop=num(st.cDrop);
+  $('cI').textContent=Imax>0?`Расчётный ток ${fmt(Imax,1)} А${st.phase===3?' (наибольший по фазам)':''} — из полей выше.`:'Введите ток выше — сечение подберётся автоматически.';
+  let c=null,html='';
+  if(Imax>0&&U>0){
+    c=cable({I:Imax,U,phase:st.phase,cos:cos||0.9,mat:st.cMat,lay:st.cLay,len:len||0,drop:drop||5});
+    if(c.err)html=`<div class="verdict v2">${esc(c.err)}</div>`;
+    else{
+      const s=String(c.S).replace('.',',');
+      html=`<div class="verdict v0">Сечение ${s} мм² ${st.cMat==='cu'?'медь':'алюминий'}<small>${esc(cableMark(c.S,st.cMat,st.phase))}</small></div>
+      <div class="out">
+      <div class="kv"><span>Автомат (In ≥ Iрасч)</span><b>${c.In} А</b></div>
+      <div class="kv"><span>По нагреву (Iдоп ≥ In)</span><b>${String(c.sCur).replace('.',',')} мм² · ${c.iDopCur} А</b></div>
+      ${c.sDrop!=null?`<div class="kv"><span>По потере напряжения ≤ ${fmt(drop||5,1)} %</span><b>${String(c.sDrop).replace('.',',')} мм²</b></div>
+      <div class="kv"><span>Фактическое ΔU на ${fmt(len,0)} м</span><b>${fmt(c.dU,2)} % · ${fmt(c.dU*U/100,1)} В</b></div>`:''}
+      <div class="kv"><span>Iдоп выбранного сечения</span><b>${c.iDop} А</b></div></div>
+      ${c.byDrop?'<div class="hint">Сечение увеличено из-за длины линии (потеря напряжения).</div>':''}
+      ${st.cMat==='al'&&c.S<16?'<div class="warn">Алюминий меньше 16 мм² для новых линий ПУЭ (7-е изд.) не рекомендует — лучше медь.</div>':''}`;
+    }
+  }
+  $('cOut').innerHTML=html;
+  R={P,S,rows,t,Imax,cur,c,len,drop};
   store.set('state',st);
 }
-
 document.querySelectorAll('#segPhase button').forEach(b=>b.onclick=()=>{
   const p=+b.dataset.v;if(p===st.phase)return;
   if(st.phase===3)st.U3=st.U;else st.U1=st.U;
-  st.phase=p;st.U=p===3?(st.U3||'380'):(st.U1||'220');apply();
+  st.phase=p;st.U=p===3?(st.U3||'380'):(st.U1||'220');applyCalc();
 });
-['U','I1','I2','I3','cos','hours','days','tariff'].forEach(k=>$(k).addEventListener('input',e=>{st[k]=e.target.value;
+document.querySelectorAll('#segMat button').forEach(b=>b.onclick=()=>{st.cMat=b.dataset.v;applyCalc()});
+['U','I1','I2','I3','cos','hours','days','tariff','cLen','cDrop'].forEach(k=>$(k).addEventListener('input',e=>{st[k]=e.target.value;
   if(k==='cos')document.querySelectorAll('#chipsCos .chip').forEach(c=>c.classList.toggle('on',num(c.dataset.v)===num(st.cos)));
+  if(k==='cDrop')document.querySelectorAll('#chipsDrop .chip').forEach(c=>c.classList.toggle('on',num(c.dataset.v)===num(st.cDrop)));
   calc();}));
-document.querySelectorAll('#chipsCos .chip').forEach(c=>c.onclick=()=>{st.cos=c.dataset.v;apply()});
+$('cLay').onchange=e=>{st.cLay=e.target.value;calc()};
+document.querySelectorAll('#chipsCos .chip').forEach(c=>c.onclick=()=>{st.cos=c.dataset.v;applyCalc()});
+document.querySelectorAll('#chipsDrop .chip').forEach(c=>c.onclick=()=>{st.cDrop=c.dataset.v;applyCalc()});
 
-/* ---------- модальное окно ---------- */
-function openSheet(html){$('sheet').innerHTML=html;$('modal').classList.add('show')}
-function closeSheet(){$('modal').classList.remove('show')}
-$('modal').onclick=e=>{if(e.target.id==='modal')closeSheet()};
-window.onBack=()=>{if($('modal').classList.contains('show')){closeSheet();return true}return false};
+function calcReport(name){
+  const lay={air:'открыто / в воздухе',ground:'в земле',pipe:'в трубе / коробе'}[st.cLay];
+  const r={title:'Расчёт потребления'+(name?': '+name:''),subtitle:'Электрик+ · '+nowStr(),footer:'Электрик+ · расчёт потребления',sections:[
+    {title:'Исходные данные',rows:[
+      ['Сеть',st.phase===3?'3 фазы, '+st.U+' В':'1 фаза, '+st.U+' В'],
+      ['Ток',st.phase===3?R.cur.map(x=>fmt(x,1)).join(' / ')+' А':fmt(R.cur[0],1)+' А'],
+      ['cos φ',st.cos],['Режим',st.hours+' ч/сут, '+st.days+' дн/мес'],['Тариф',fmt0(R.t)+' сум/кВт·ч']]},
+    {title:'Потребление',rows:[['Активная мощность',fmt(R.P,2)+' кВт'],['Полная мощность',fmt(R.S,2)+' кВА'],
+      ...R.rows.map(x=>[x[0],fmt(x[1],1)+' кВт·ч — '+fmt0(x[1]*R.t)+' сум'])]}]};
+  if(R.c&&!R.c.err)r.sections.push({title:'Кабель и защита',rows:[
+    ['Материал, прокладка',(st.cMat==='cu'?'медь':'алюминий')+', '+lay],['Длина линии',fmt(R.len,0)+' м'],
+    ['Рекомендуемое сечение',String(R.c.S).replace('.',',')+' мм² (Iдоп '+R.c.iDop+' А)'],['Марка (пример)',cableMark(R.c.S,st.cMat,st.phase)],
+    ['Автоматический выключатель',R.c.In+' А'],['Потеря напряжения',fmt(R.c.dU,2)+' % (допустимо '+fmt(R.drop,1)+' %)']]});
+  return r;
+}
+$('btnCalcPdf').onclick=$('btnCalcTg').onclick=()=>exportMenu(calcReport(''),'rashod_'+fileStamp());
 
-/* ---------- поиск тарифа ---------- */
-const SOURCES=[
-  {name:'goldenpages.uz',url:'https://www.goldenpages.uz/electroenergy/'},
-  {name:'buxgalter.uz',url:'https://buxgalter.uz/publish/doc/text203977_skolko_platyat_za_kommunalnye_uslugi_yuridicheskie_lica_v_uzbekistane_deystvuyushchie_tarify'}
-];
+/* --- тариф из интернета --- */
+const SOURCES=[{name:'goldenpages.uz',url:'https://www.goldenpages.uz/electroenergy/'},
+  {name:'buxgalter.uz',url:'https://buxgalter.uz/publish/doc/text203977_skolko_platyat_za_kommunalnye_uslugi_yuridicheskie_lica_v_uzbekistane_deystvuyushchie_tarify'}];
 function stripHtml(s){return s.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<br\s*\/?>/gi,' ').replace(/<\/(td|th)>/gi,' | ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#\d+;|&\w+;/g,' ').replace(/[\s ]+/g,' ').trim()}
 function parseTariffs(html,src){
-  const out=[];
-  const rows=html.split(/<tr[\s>]/i).slice(1).map(r=>stripHtml(r.split(/<\/tr>/i)[0]));
+  const out=[];const rows=html.split(/<tr[\s>]/i).slice(1).map(r=>stripHtml(r.split(/<\/tr>/i)[0]));
   for(const r of rows){
     if(!/(групп|юрид|предприят|потребител)/i.test(r))continue;
     if(/(куб|газ|м3|м³)/i.test(r))continue;
     const m=[...r.matchAll(/(\d{1,2}[\s ]?\d{3}|\d{3,4})(?:[,.]\d+)?\s*(?:сум|сўм)?/gi)].map(x=>parseInt(x[1].replace(/\D/g,''))).filter(v=>v>=200&&v<=5000);
-    if(!m.length)continue;
-    const price=m[m.length-1];
-    let label=r.replace(/\|/g,' ').replace(/\s+/g,' ').trim();
-    if(label.length>140)label=label.slice(0,140)+'…';
-    if(!out.some(o=>o.price===price&&o.label===label))out.push({price,label,src});
-    if(out.length>=8)break;
-  }
-  return out;
+    if(!m.length)continue;const price=m[m.length-1];
+    let label=r.replace(/\|/g,' ').replace(/\s+/g,' ').trim();if(label.length>140)label=label.slice(0,140)+'…';
+    if(!out.some(o=>o.price===price&&o.label===label))out.push({price,label,src});if(out.length>=8)break;
+  }return out;
 }
-let pending=0,found=[];
-window._tariffCb=[];
 $('btnTariff').onclick=()=>{
-  if(!window.Android){$('hintT').textContent='Поиск работает только в приложении.';return}
-  $('hintT').textContent='Ищу актуальный тариф…';found=[];pending=SOURCES.length;
-  SOURCES.forEach((s,i)=>{
-    window['_tcb'+i]=txt=>{
-      if(!txt.startsWith('ERROR:'))found.push(...parseTariffs(txt,s.name));
-      if(--pending===0)showTariffs();
-    };
-    Android.fetch(s.url,'_tcb'+i);
-  });
+  if(!APP){$('hintT').textContent='Поиск работает только в приложении.';return}
+  $('hintT').textContent='Ищу актуальный тариф…';const found=[];let pending=SOURCES.length;
+  SOURCES.forEach(s=>APP.fetch(s.url,cb(txt=>{if(!txt.startsWith('ERROR:'))found.push(...parseTariffs(txt,s.name));if(--pending===0)showTariffs(found)})));
 };
-function showTariffs(){
+function showTariffs(found){
   if(!found.length){$('hintT').textContent='Не удалось найти тариф (нет интернета или сайт изменился). Введите вручную.';return}
   $('hintT').textContent='';
-  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-  openSheet(`<h3>Найденные тарифы</h3><div class="hint">Выберите подходящую группу потребителей. Предприятия обычно — группа II («другие юридические лица»). Проверьте по договору с энергосбытом.</div>`+
+  openSheet(`<h3>Найденные тарифы</h3><div class="hint">Выберите группу потребителей. Проверьте по договору с энергосбытом.</div>`+
     found.map((f,i)=>`<button class="opt" data-i="${i}"><b>${f.price.toLocaleString('ru-RU')} сум</b>${esc(f.label)}<br><small style="color:var(--mute)">${f.src}</small></button>`).join('')+
     `<div class="actions"><button class="btn ghost" onclick="closeSheet()">Ввести вручную</button></div>`);
-  document.querySelectorAll('#sheet .opt').forEach(b=>b.onclick=()=>{st.tariff=String(found[+b.dataset.i].price);closeSheet();apply();$('hintT').textContent='Тариф взят с '+found[+b.dataset.i].src+'.'});
+  document.querySelectorAll('#sheet .opt').forEach(b=>b.onclick=()=>{const f=found[+b.dataset.i];st.tariff=String(f.price);closeSheet();applyCalc();$('hintT').textContent='Тариф взят с '+f.src+'.'});
 }
 
-/* ---------- сохранённые потребители ---------- */
-function summary(){
-  const ph=st.phase===3?`3 фазы, ${st.U} В, ток ${st.I1||0}/${st.I2===''?st.I1||0:st.I2}/${st.I3===''?st.I1||0:st.I3} А`:`1 фаза, ${st.U} В, ток ${st.I1||0} А`;
-  return ph+`, cos φ ${st.cos}`;
-}
+/* --- сохранённые потребители --- */
 $('btnSave').onclick=()=>{
   openSheet(`<h3>Сохранить потребителя</h3><label><span>Название</span><input id="saveName" placeholder="Например: Станок №5"></label>
   <div class="actions"><button class="btn ghost" onclick="closeSheet()">Отмена</button><button class="btn" id="saveOk">Сохранить</button></div>`);
   setTimeout(()=>$('saveName').focus(),50);
   $('saveOk').onclick=()=>{
-    const name=$('saveName').value.trim()||'Без названия';
-    const list=store.get('list',[]);
-    const {phase,U,I1,I2,I3,cos,hours,days,tariff}=st;
-    list.unshift({name,phase,U,I1,I2,I3,cos,hours,days,tariff,P:st._P,date:new Date().toLocaleDateString('ru-RU')});
-    store.set('list',list);closeSheet();
+    const name=$('saveName').value.trim()||'Без названия';const list=store.get('list',[]);
+    const {phase,U,I1,I2,I3,cos,hours,days,tariff,cMat,cLay,cLen,cDrop}=st;
+    list.unshift({name,phase,U,I1,I2,I3,cos,hours,days,tariff,cMat,cLay,cLen,cDrop,P:R.P,date:new Date().toLocaleDateString('ru-RU')});
+    store.set('list',list);closeSheet();toast('Сохранено');
   };
 };
 $('btnList').onclick=showList;
 function showList(){
-  const list=store.get('list',[]);
-  const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-  const total=list.reduce((a,x)=>a+(x.P||0),0);
-  openSheet(`<h3>Сохранённые потребители</h3>`+(list.length?`<div class="hint">Всего: ${fmt(total,2)} кВт · ${fmt(total*24,0)} кВт·ч в сутки (если все работают круглосуточно)</div><div class="list">`+
+  const list=store.get('list',[]);const total=list.reduce((a,x)=>a+(x.P||0),0);
+  openSheet(`<h3>Сохранённые потребители</h3>`+(list.length?`<div class="hint">Всего: ${fmt(total,2)} кВт · ${fmt(total*24,0)} кВт·ч в сутки при круглосуточной работе</div><div class="list">`+
     list.map((x,i)=>`<div class="item"><div data-i="${i}"><b>${esc(x.name)}</b><small>${x.phase} ф · ${esc(x.U)} В · ${fmt(x.P,2)} кВт · ${esc(x.date)}</small></div><button class="x" data-del="${i}">✕</button></div>`).join('')+`</div>`
-    :`<div class="hint">Пока пусто. Нажмите «Сохранить» под результатом.</div>`)+
-    `<div class="actions"><button class="btn ghost" onclick="closeSheet()">Закрыть</button></div>`);
-  document.querySelectorAll('#sheet .item div').forEach(d=>d.onclick=()=>{const x=list[+d.dataset.i];Object.assign(st,{phase:x.phase,U:x.U,I1:x.I1,I2:x.I2,I3:x.I3,cos:x.cos,hours:x.hours,days:x.days,tariff:x.tariff});closeSheet();apply()});
-  document.querySelectorAll('#sheet .x').forEach(b=>b.onclick=()=>{if(!confirm('Удалить «'+list[+b.dataset.del].name+'»?'))return;list.splice(+b.dataset.del,1);store.set('list',list);showList()});
+    :`<div class="hint">Пока пусто. Нажмите «Сохранить».</div>`)+
+    `<div class="actions"><button class="btn ghost" onclick="closeSheet()">Закрыть</button>${list.length?'<button class="btn" id="listExp">✈ Экспорт списка</button>':''}</div>`);
+  document.querySelectorAll('#sheet .item>div').forEach(d=>d.onclick=()=>{const x=list[+d.dataset.i];
+    ['phase','U','I1','I2','I3','cos','hours','days','tariff','cMat','cLay','cLen','cDrop'].forEach(k=>{if(x[k]!=null)st[k]=x[k]});closeSheet();applyCalc();toast('Загружено: '+x.name)});
+  document.querySelectorAll('#sheet .x').forEach(b=>b.onclick=async()=>{const i=+b.dataset.del,n=list[i].name;if(await ask('Удалить «'+n+'»?','Удалить')){list.splice(i,1);store.set('list',list)}showList()});
+  if($('listExp'))$('listExp').onclick=()=>{const t=num(st.tariff);
+    exportMenu({title:'Список потребителей',subtitle:'Электрик+ · '+nowStr()+' · тариф '+fmt0(t)+' сум/кВт·ч',footer:'Электрик+',sections:[
+      {title:'Потребители (мощность · в сутки при 24 ч)',keyWidth:0.45,rows:list.map(x=>[x.name+' ('+x.date+')',fmt(x.P,2)+' кВт · '+fmt(x.P*24,0)+' кВт·ч · '+fmt0(x.P*24*t)+' сум'])},
+      {title:'Итого',rows:[['Мощность',fmt(total,2)+' кВт'],['В сутки (24 ч)',fmt(total*24,0)+' кВт·ч — '+fmt0(total*24*t)+' сум'],['В месяц (30 дн.)',fmt(total*720,0)+' кВт·ч — '+fmt0(total*720*t)+' сум']]}]},'potrebiteli_'+fileStamp())};
 }
 
-/* ---------- отправка ---------- */
-$('btnShare').onclick=()=>{
-  const t=num(st.tariff);
-  const txt='⚡ Расчёт потребления\n'+summary()+'\nМощность: '+fmt(st._P,2)+' кВт ('+fmt(st._S,2)+' кВА)\nТариф: '+fmt0(t)+' сум/кВт·ч\n\n'+
-    st._rows.map(r=>r[0]+': '+fmt(r[1],1)+' кВт·ч — '+fmt0(r[1]*t)+' сум').join('\n');
-  if(window.Android)Android.share(txt);else if(navigator.share)navigator.share({text:txt});else alert(txt);
+/* ================== ВКЛАДКА 2: двигатель ================== */
+const MF=['date','inv','object','motor','P','U','conn','temp','who','w1','w2','w3','wRef','iU','iV','iW','iUV','iVW','iWU','r15','r60','note'];
+let mf=Object.assign({date:today(),U:'380',conn:'Y',wMode:'phase',mV:'1000',who:store.get('who','')},store.get('mdraft',{}));
+let editId=mf._edit||null,motorView='form';
+
+function evalMotor(m){
+  const res={w:null,i:null,level:-1,notes:[]};
+  // --- обмотки ---
+  const w=[m.w1,m.w2,m.w3].map(num).filter(v=>isFinite(v));
+  if(w.length>=2){
+    const mx=Math.max(...w),mn=Math.min(...w),avg=w.reduce((a,b)=>a+b,0)/w.length;
+    const imb=avg>0?(mx-mn)/avg*100:0;const t=num(m.temp);
+    const k=isFinite(t)?255/(235+t):1;
+    let level=0,text='Обмотки симметричны (разброс ≤ 2 %)';
+    if(mn<=0){level=2;text='Нулевое сопротивление — короткое замыкание обмотки'}
+    else if(mx/mn>3){level=2;text='Резкое расхождение — обрыв или замыкание обмотки'}
+    else if(imb>5){level=2;text='Разброс '+fmt(imb,1)+' % — вероятно межвитковое замыкание'}
+    else if(imb>2){level=1;text='Разброс '+fmt(imb,1)+' % — выше нормы 2 %, проверьте контакты и повторите замер'}
+    const ref=num(m.wRef);let dev=null;
+    if(isFinite(ref)&&ref>0&&level<2){dev=(avg*k-ref)/ref*100;if(Math.abs(dev)>5&&level<1){level=1;text+='; отличие от эталона '+fmt(dev,1)+' %'}}
+    res.w={imb,avg,r20:avg*k,k,dev,level,text,vals:w};
+  }
+  // --- изоляция ---
+  const pg=[m.iU,m.iV,m.iW].map(num).filter(v=>!isNaN(v)),pp=[m.iUV,m.iVW,m.iWU].map(num).filter(v=>!isNaN(v));
+  if(pg.length||pp.length){
+    const all=[...pg,...pp],mn=Math.min(...all);const Un=num(m.U)||380;
+    const norm=Un<=1000?0.5:Math.max(1,Un/1000);
+    let level=0,text='Изоляция в норме (мин. '+fmtS(mn)+' МОм при норме ≥ '+fmt(norm,1)+' МОм)';
+    if(mn<norm){level=2;text='Изоляция ниже нормы: '+fmtS(mn)+' МОм < '+fmt(norm,1)+' МОм — сушка, чистка или перемотка'}
+    else if(mn<Math.max(1,norm*2)){level=1;text='Изоляция на пределе: '+fmtS(mn)+' МОм — рекомендуется сушка и контроль'}
+    const r15=num(m.r15),r60=num(m.r60);let kabs=null;
+    if(isFinite(r15)&&isFinite(r60)&&r15>0){kabs=r60/r15;if(kabs<1.3&&level<1){level=1;text+='; Kабс '+fmt(kabs,2)+' < 1,3 — изоляция увлажнена'}}
+    const t=num(m.temp);const r20=isFinite(t)&&isFinite(mn)?mn*Math.pow(2,(t-20)/10):null;
+    res.i={min:mn,norm,kabs,r20,level,text,phase:pg,inter:pp};
+  }
+  const lv=[res.w&&res.w.level,res.i&&res.i.level].filter(x=>x!=null&&x>=0);
+  res.level=lv.length?Math.max(...lv):-1;
+  return res;
+}
+
+function mvRecommend(){const Un=num(mf.U)||380;return Un<=500?'Для Uном до 500 В — мегомметр 500–1000 В (ПТЭЭП: 1000 В для двигателей до 660 В).':Un<=1000?'Для Uном до 1000 В — мегомметр 1000 В.':Un<=3000?'Для Uном до 3 кВ — мегомметр 1000–2500 В.':'Для Uном выше 3 кВ — мегомметр 2500 В.'}
+
+function applyMotor(){
+  MF.forEach(k=>{const el=$('m_'+k);if(el&&document.activeElement!==el)el.value=mf[k]==null?'':mf[k]});
+  document.querySelectorAll('#segWmode button').forEach(b=>b.classList.toggle('on',b.dataset.v===mf.wMode));
+  const ln=mf.wMode==='line';$('lw1').textContent=ln?'U–V, Ом':'U, Ом';$('lw2').textContent=ln?'V–W, Ом':'V, Ом';$('lw3').textContent=ln?'W–U, Ом':'W, Ом';
+  document.querySelectorAll('#chipsMV .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===String(mf.mV)));
+  $('mvHint').textContent=mvRecommend();
+  $('mEditing').innerHTML=editId?'✏ Редактируется запись из журнала. <a href="#" id="mNew" style="color:var(--acc)">Начать новый замер</a>':'';
+  if($('mNew'))$('mNew').onclick=e=>{e.preventDefault();clearMotor(true)};
+  calcMotor();
+}
+function calcMotor(){
+  const r=evalMotor(mf);
+  if(r.w){const w=r.w;$('wOut').innerHTML=`<div class="out">
+    <div class="kv"><span>Среднее</span><b>${fmtS(w.avg)} Ом</b></div>
+    <div class="kv"><span>Разброс (макс−мин)/сред</span><b>${fmt(w.imb,2)} %</b></div>
+    ${w.k!==1?`<div class="kv"><span>Приведено к 20 °C</span><b>${fmtS(w.r20)} Ом</b></div>`:''}
+    ${w.dev!=null?`<div class="kv"><span>Отличие от эталона</span><b>${fmt(w.dev,1)} %</b></div>`:''}</div>
+    <div class="verdict v${w.level}">${esc(w.text)}</div>`}
+  else $('wOut').innerHTML='<div class="hint">Норма: сопротивления фаз отличаются не более чем на 2 %.</div>';
+  if(r.i){const i=r.i;$('iOut').innerHTML=`<div class="out">
+    <div class="kv"><span>Минимальное</span><b>${fmtS(i.min)} МОм</b></div>
+    <div class="kv"><span>Норма</span><b>≥ ${fmt(i.norm,1)} МОм</b></div>
+    ${i.r20!=null&&num(mf.temp)!==20?`<div class="kv"><span>Мин. приведённое к 20 °C</span><b>${fmtS(i.r20)} МОм</b></div>`:''}
+    ${i.kabs!=null?`<div class="kv"><span>Kабс = R60/R15</span><b>${fmt(i.kabs,2)}</b></div>`:''}</div>
+    <div class="verdict v${i.level}">${esc(i.text)}</div>`}
+  else $('iOut').innerHTML='';
+  $('mVerdict').innerHTML=r.level<0?'<div class="hint" style="margin-top:0">Введите хотя бы один замер — обмотки или изоляцию.</div>':
+    `<div class="verdict v${r.level}" style="margin-top:0;font-size:18px">${LV[r.level]}<small>${[r.w&&r.w.text,r.i&&r.i.text].filter(Boolean).map(esc).join('<br>')}</small></div>`;
+  store.set('mdraft',Object.assign({},mf,{_edit:editId}));
+  return r;
+}
+MF.forEach(k=>{const el=$('m_'+k);if(!el)return;el.addEventListener('input',()=>{mf[k]=el.value;if(k==='U')$('mvHint').textContent=mvRecommend();calcMotor()});el.addEventListener('change',()=>{mf[k]=el.value;calcMotor()})});
+document.querySelectorAll('#segWmode button').forEach(b=>b.onclick=()=>{mf.wMode=b.dataset.v;applyMotor()});
+document.querySelectorAll('#chipsMV .chip').forEach(c=>c.onclick=()=>{mf.mV=c.dataset.v;applyMotor()});
+document.querySelectorAll('#segMotor button').forEach(b=>b.onclick=()=>setMotorView(b.dataset.v));
+function setMotorView(v){motorView=v;document.querySelectorAll('#segMotor button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  $('motorForm').style.display=v==='form'?'':'none';$('motorLog').style.display=v==='log'?'':'none';if(v==='log')renderLog();window.scrollTo(0,0)}
+
+function clearMotor(keepObj){
+  const keep={date:today(),U:mf.U||'380',conn:mf.conn,wMode:mf.wMode,mV:mf.mV,who:mf.who};
+  if(keepObj&&!editId)Object.assign(keep,{object:mf.object,motor:mf.motor,inv:mf.inv,P:mf.P});
+  mf=keep;editId=null;applyMotor();
+}
+$('mClear').onclick=async()=>{if(await ask('Очистить форму замера?','Очистить'))clearMotor(false)};
+$('mSave').onclick=()=>{
+  const r=evalMotor(mf);
+  if(!String(mf.object||'').trim())return toast('Укажите объект');
+  if(r.level<0)return toast('Нет ни одного замера');
+  const motors=store.get('motors',[]);
+  const rec={};MF.forEach(k=>rec[k]=mf[k]==null?'':String(mf[k]).trim());rec.wMode=mf.wMode;rec.mV=mf.mV;rec.level=r.level;
+  if(editId){const i=motors.findIndex(x=>x.id===editId);rec.id=editId;rec.created=i>=0?motors[i].created:Date.now();if(i>=0)motors[i]=rec;else motors.push(rec)}
+  else{rec.id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);rec.created=Date.now();motors.push(rec)}
+  motors.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.created-a.created);
+  store.set('motors',motors);store.set('who',mf.who||'');
+  toast(editId?'Запись обновлена':'Сохранено в журнал');
+  editId=null;clearMotor(true);fillObjects();
 };
 
-apply();
+function motorReport(m){
+  const r=evalMotor(m);const ln=m.wMode==='line';const nm=ln?['U–V','V–W','W–U']:['U','V','W'];
+  const rows1=[['Дата',ruDate(m.date)],['Объект',m.object],['Двигатель',m.motor||'—'],['Инв. №',m.inv||'—'],
+    ['P / U / схема',(m.P?m.P+' кВт':'—')+' / '+(m.U?m.U+' В':'—')+' / '+({Y:'звезда',D:'треугольник'}[m.conn]||'—')],
+    ['Температура обмотки',m.temp?m.temp+' °C':'—'],['Проводил',m.who||'—']];
+  const secs=[{title:'Объект',rows:rows1}];
+  if(r.w)secs.push({title:'Омическое сопротивление обмоток ('+(ln?'линейные':'фазные')+')',rows:[
+    ...[m.w1,m.w2,m.w3].map((v,i)=>[nm[i],has(v)?fmtS(num(v))+' Ом':'—']),
+    ['Разброс',fmt(r.w.imb,2)+' % (норма ≤ 2 %)'],...(r.w.k!==1?[['Среднее при 20 °C',fmtS(r.w.r20)+' Ом']]:[]),
+    ...(r.w.dev!=null?[['Эталон / отличие',m.wRef+' Ом / '+fmt(r.w.dev,1)+' %']]:[]),['Вывод',r.w.text]]});
+  if(r.i)secs.push({title:'Сопротивление изоляции (мегомметр '+m.mV+' В)',rows:[
+    ...[['U–корпус',m.iU],['V–корпус',m.iV],['W–корпус',m.iW],['U–V',m.iUV],['V–W',m.iVW],['W–U',m.iWU]].filter(x=>has(x[1])).map(x=>[x[0],fmtS(num(x[1]))+' МОм']),
+    ...(r.i.kabs!=null?[['R15 / R60 / Kабс',m.r15+' / '+m.r60+' МОм / '+fmt(r.i.kabs,2)]]:[]),
+    ['Норма','≥ '+fmt(r.i.norm,1)+' МОм'],['Вывод',r.i.text]]});
+  if(m.note)secs.push({title:'Примечание',rows:[],text:m.note});
+  return{title:'Протокол проверки электродвигателя',subtitle:(m.object||'')+(m.motor?' · '+m.motor:'')+' · '+ruDate(m.date),
+    verdict:r.level>=0?{text:'Заключение: '+LV[r.level],level:r.level}:null,sections:secs,footer:'Электрик+ · протокол проверки двигателя'};
+}
+const fnameOf=m=>('dvigatel_'+(m.object||'')+'_'+(m.date||'')).replace(/[^\wа-яё\-]+/gi,'_').slice(0,60);
+$('mPdf').onclick=$('mTg').onclick=()=>{if(evalMotor(mf).level<0)return toast('Нет ни одного замера');exportMenu(motorReport(mf),fnameOf(mf))};
+
+/* --- журнал --- */
+function fillObjects(){
+  const motors=store.get('motors',[]);const objs=[...new Set(motors.map(m=>m.object).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+  $('objList').innerHTML=objs.map(o=>`<option value="${esc(o)}">`).join('');
+  const cur=$('logObj').value;$('logObj').innerHTML='<option value="">Все объекты</option>'+objs.map(o=>`<option${o===cur?' selected':''}>${esc(o)}</option>`).join('');
+}
+function filtered(){
+  const q=$('logQ').value.trim().toLowerCase(),o=$('logObj').value,l=$('logLvl').value;
+  return store.get('motors',[]).filter(m=>(!o||m.object===o)&&(l===''||String(m.level)===l)&&(!q||[m.object,m.motor,m.inv,m.note,m.who].join(' ').toLowerCase().includes(q)));
+}
+function renderLog(){
+  fillObjects();const list=filtered();const all=store.get('motors',[]).length;
+  $('logCount').textContent=all?`Записей: ${list.length}${list.length!==all?' из '+all:''}`:'';
+  $('logList').innerHTML=list.length?list.map(m=>{const r=evalMotor(m);
+    return `<div class="item" data-id="${m.id}"><div><b>${esc(m.object)}</b><small>${ruDate(m.date)}${m.motor?' · '+esc(m.motor):''}${r.i?' · изол. '+fmtS(r.i.min)+' МОм':''}${r.w?' · разброс '+fmt(r.w.imb,1)+' %':''}</small></div><span class="badge v${r.level<0?0:r.level}">${r.level<0?'—':['Годен','Внимание','Не годен'][r.level]}</span></div>`}).join('')
+    :'<div class="hint" style="margin-top:0">Журнал пуст. Сделайте замер на вкладке «Новый замер» и нажмите «Сохранить в журнал».</div>';
+  document.querySelectorAll('#logList .item').forEach(el=>el.onclick=()=>showRecord(el.dataset.id));
+}
+['logQ','logObj','logLvl'].forEach(id=>$(id).addEventListener(id==='logQ'?'input':'change',renderLog));
+
+function showRecord(id){
+  const m=store.get('motors',[]).find(x=>x.id===id);if(!m)return;const rep=motorReport(m);
+  const hist=store.get('motors',[]).filter(x=>x.object===m.object).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  openSheet(`<h3>${esc(m.object)}</h3><div class="hint" style="margin-top:0">${esc(rep.subtitle)}</div>
+    ${rep.verdict?`<div class="verdict v${rep.verdict.level}">${esc(rep.verdict.text)}</div>`:''}
+    ${rep.sections.slice(1).map(s=>`<div class="sub">${esc(s.title)}</div><div class="out">${(s.rows||[]).map(x=>`<div class="kv"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('')}${s.text?`<div style="padding:8px 0">${esc(s.text)}</div>`:''}</div>`).join('')}
+    ${hist.length>1?`<div class="sub">История объекта (${hist.length})</div><table><tr><th>Дата</th><th>Изоляция, МОм</th><th>Разброс</th><th></th></tr>${hist.map(h=>{const r=evalMotor(h);return `<tr><td>${ruDate(h.date)}</td><td>${r.i?fmtS(r.i.min):'—'}</td><td>${r.w?fmt(r.w.imb,1)+' %':'—'}</td><td><span class="badge v${r.level<0?0:r.level}">${r.level<0?'—':['✓','!','✕'][r.level]}</span></td></tr>`}).join('')}</table>`:''}
+    <div class="actions"><button class="btn ghost" id="rEdit">✏ Изменить</button><button class="btn danger" id="rDel">Удалить</button></div>
+    <div class="actions"><button class="btn ghost" id="rHist">📄 Вся история в PDF</button><button class="btn" id="rExp">✈ Экспорт</button></div>
+    <div class="actions"><button class="btn ghost" onclick="closeSheet()">Закрыть</button></div>`);
+  $('rExp').onclick=()=>exportMenu(rep,fnameOf(m));
+  $('rHist').onclick=()=>exportMenu(journalReport(hist.slice().reverse(),'История: '+m.object),fnameOf({object:m.object,date:'istoriya'}));
+  $('rEdit').onclick=()=>{mf=Object.assign({},m);editId=m.id;closeSheet();setMotorView('form');applyMotor()};
+  $('rDel').onclick=async()=>{if(await ask('Удалить запись «'+m.object+'» от '+ruDate(m.date)+'?','Удалить')){store.set('motors',store.get('motors',[]).filter(x=>x.id!==id));if(editId===id)editId=null;renderLog();toast('Удалено')}};
+}
+function journalReport(list,title){
+  return{title:title||'Журнал проверки электродвигателей',subtitle:'Электрик+ · '+nowStr()+' · записей: '+list.length,footer:'Электрик+ · журнал двигателей',
+    sections:[{title:'Дата · объект · двигатель  →  изоляция · разброс обмоток · заключение',keyWidth:0.5,rows:list.map(m=>{const r=evalMotor(m);
+      return[ruDate(m.date)+' · '+m.object+(m.motor?' · '+m.motor:'')+(m.inv?' (инв. '+m.inv+')':''),
+        (r.i?'изол. '+fmtS(r.i.min)+' МОм':'изол. —')+' · '+(r.w?'разброс '+fmt(r.w.imb,1)+' %':'обмотки —')+' · '+(r.level<0?'—':LV[r.level])+(m.note?' · '+m.note:'')]})}]};
+}
+function csv(list){
+  const H=['Дата','Объект','Двигатель','Инв. №','P, кВт','U, В','Схема','t, °C','Проводил','Режим обмоток','R1, Ом','R2, Ом','R3, Ом','Разброс, %','Эталон, Ом','Мегомметр, В','U-корпус, МОм','V-корпус, МОм','W-корпус, МОм','U-V, МОм','V-W, МОм','W-U, МОм','R15','R60','Kабс','Заключение','Примечание'];
+  const q=v=>{v=String(v==null?'':v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const rows=list.map(m=>{const r=evalMotor(m);return[ruDate(m.date),m.object,m.motor,m.inv,m.P,m.U,m.conn,m.temp,m.who,m.wMode==='line'?'линейные':'фазные',m.w1,m.w2,m.w3,r.w?fmt(r.w.imb,2):'',m.wRef,m.mV,m.iU,m.iV,m.iW,m.iUV,m.iVW,m.iWU,m.r15,m.r60,r.i&&r.i.kabs!=null?fmt(r.i.kabs,2):'',r.level<0?'':LV[r.level],m.note]});
+  return '﻿'+[H,...rows].map(r=>r.map(q).join(';')).join('\r\n');
+}
+$('logPdf').onclick=$('logTg').onclick=()=>{const l=filtered();if(!l.length)return toast('Нет записей');exportMenu(journalReport(l),'zhurnal_dvigateley_'+fileStamp())};
+$('logCsv').onclick=()=>{const l=filtered();if(!l.length)return toast('Нет записей');if(!APP)return toast('Только в приложении');
+  openSheet(`<h3>Таблица Excel (CSV)</h3><button class="opt" id="csvTg">✈ Отправить в Telegram</button><button class="opt" id="csvSave">💾 Сохранить на телефон</button><div class="actions"><button class="btn ghost" onclick="closeSheet()">Закрыть</button></div>`);
+  const name='zhurnal_dvigateley_'+fileStamp()+'.csv',data=csv(l);
+  $('csvTg').onclick=()=>{closeSheet();APP.shareFile(name,'text/csv',data,true)};
+  $('csvSave').onclick=()=>{closeSheet();APP.saveFile(name,'text/csv',data,cb(v=>toast(v==='OK'?'Файл сохранён':v==='CANCEL'?'Отменено':'Ошибка')))};
+};
+
+/* ================== ВКЛАДКА 3: инструменты ================== */
+const kv=(a,b)=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`;
+function tool(ids,fn){ids.forEach(id=>{const el=$(id);el.addEventListener('input',fn);el.addEventListener('change',fn)});fn()}
+// Закон Ома
+tool(['o_U','o_I','o_R','o_P'],()=>{
+  let U=num($('o_U').value),I=num($('o_I').value),Rr=num($('o_R').value),P=num($('o_P').value);
+  const f=[U,I,Rr,P].map(v=>isFinite(v));const n=f.filter(Boolean).length;
+  if(n!==2){$('o_out').innerHTML=`<div class="kv"><span>${n<2?'Нужно ещё '+(2-n)+' значение':'Оставьте только два поля'}</span><b></b></div>`;return}
+  if(f[0]&&f[1]){Rr=U/I;P=U*I}else if(f[0]&&f[2]){I=U/Rr;P=U*U/Rr}else if(f[0]&&f[3]){I=P/U;Rr=U*U/P}
+  else if(f[1]&&f[2]){U=I*Rr;P=I*I*Rr}else if(f[1]&&f[3]){U=P/I;Rr=P/(I*I)}else{U=Math.sqrt(P*Rr);I=Math.sqrt(P/Rr)}
+  $('o_out').innerHTML=kv('U',fmtS(U)+' В')+kv('I',fmtS(I)+' А')+kv('R',fmtS(Rr)+' Ом')+kv('P',fmtS(P)+' Вт ('+fmtS(P/1000)+' кВт)');
+});
+$('o_clr').onclick=()=>{['o_U','o_I','o_R','o_P'].forEach(i=>$(i).value='');$('o_U').dispatchEvent(new Event('input'))};
+// Ток двигателя
+tool(['n_P','n_U','n_cos','n_eta','n_k'],()=>{
+  const P=num($('n_P').value),U=num($('n_U').value),c=num($('n_cos').value),e=num($('n_eta').value),k=num($('n_k').value)||7;
+  if(!(P>0&&U>0&&c>0&&e>0)){$('n_out').innerHTML=kv('Введите мощность','');return}
+  const I=P*1000/(Math.sqrt(3)*U*c*e),Ip=I*k,Pin=P/e;
+  const brC=BRK.find(b=>b>=I*1.25)||'>630',brD=BRK.find(b=>b>=I*1.1)||'>630';
+  const cb3=cable({I:I*1.15,U,phase:3,cos:c,mat:'cu',lay:'air',len:0,drop:5});
+  $('n_out').innerHTML=kv('Номинальный ток',fmt(I,1)+' А')+kv('Потребление из сети',fmt(Pin,2)+' кВт')+kv('Пусковой ток','≈ '+fmt0(Ip)+' А')+
+    kv('Автомат, хар-ка D',brD+' А')+kv('Автомат, хар-ка C',brC+' А')+kv('Тепловое реле, уставка',fmt(I*1.05,1)+' А (диапазон '+fmt(I*0.9,1)+'–'+fmt(I*1.2,1)+' А)')+
+    kv('Контактор (AC-3), не менее',fmt0(Math.ceil(I*1.1))+' А')+kv('Кабель медь, в воздухе',cb3.err?'—':String(cb3.S).replace('.',',')+' мм²')+
+    kv('Пуск звезда–треугольник','Iпуск ≈ '+fmt0(Ip/3)+' А');
+});
+// Конденсаторы
+tool(['k_P','k_conn','k_cos','k_eta'],()=>{
+  const P=num($('k_P').value),c=num($('k_cos').value),e=num($('k_eta').value),D=$('k_conn').value==='D';
+  if(!(P>0&&c>0&&e>0)){$('k_out').innerHTML=kv('Введите мощность','');return}
+  const I=P*1000/(Math.sqrt(3)*220*c*e);const Cr=(D?4800:2800)*I/220;
+  $('k_out').innerHTML=kv('Ток двигателя в сети 220 В','≈ '+fmt(I,1)+' А')+kv('Рабочий конденсатор',fmt0(Cr)+' мкФ')+kv('Пусковой (дополнительно)',fmt0(Cr*1.5)+'–'+fmt0(Cr*2.5)+' мкФ')+
+    kv('Схема',D?'треугольник — лучший вариант':'звезда — мощность заметно ниже');
+});
+// Компенсация
+tool(['q_P','q_c1','q_c2'],()=>{
+  const P=num($('q_P').value),c1=num($('q_c1').value),c2=num($('q_c2').value);
+  if(!(P>0&&c1>0&&c1<=1&&c2>0&&c2<=1)){$('q_out').innerHTML=kv('Введите P и cos φ','');return}
+  const tg=c=>Math.sqrt(1-c*c)/c;const Q=P*(tg(c1)-tg(c2));
+  $('q_out').innerHTML=kv('Мощность конденсаторной установки',Q>0?fmt(Q,1)+' квар':'не требуется')+kv('Полная мощность до / после',fmt(P/c1,1)+' / '+fmt(P/c2,1)+' кВА')+
+    kv('Ток при 380 В до / после',fmt(P/c1*1000/(Math.sqrt(3)*380),0)+' / '+fmt(P/c2*1000/(Math.sqrt(3)*380),0)+' А');
+});
+// Падение напряжения
+$('d_S').innerHTML=SECT.map(s=>`<option value="${s}"${s===2.5?' selected':''}>${String(s).replace('.',',')}</option>`).join('');
+tool(['d_I','d_L','d_S','d_M','d_ph','d_cos'],()=>{
+  const I=num($('d_I').value),L=num($('d_L').value),S=num($('d_S').value),ph=+$('d_ph').value,c=num($('d_cos').value)||1,U=ph===3?380:220;
+  if(!(I>0&&L>0)){$('d_out').innerHTML=kv('Введите ток и длину','');return}
+  const p=dropPct(I,L,S,$('d_M').value,ph,U,c);const lvl=p<=2.5?0:p<=5?1:2;
+  $('d_out').innerHTML=kv('Потеря напряжения',`<span style="color:var(--${['ok','warn','bad'][lvl]})">${fmt(p,2)} %</span>`)+kv('В вольтах',fmt(p*U/100,1)+' В')+kv('Напряжение в конце',fmt(U*(1-p/100),0)+' В')+
+    kv('Потери мощности в линии',fmt((ph===3?3:2)*I*I*RHO[$('d_M').value]*L/S/1000,2)+' кВт');
+});
+// Единицы
+tool(['u_kw','u_hp','u_kva','u_cos'],e=>{
+  const id=e&&e.target?e.target.id:'';
+  if(id==='u_kw'){const v=num($('u_kw').value);$('u_hp').value=isFinite(v)?+(v/0.7355).toFixed(2):''}
+  if(id==='u_hp'){const v=num($('u_hp').value);$('u_kw').value=isFinite(v)?+(v*0.7355).toFixed(2):''}
+  const kva=num($('u_kva').value),c=num($('u_cos').value);
+  $('u_out').innerHTML=(isFinite(kva)&&isFinite(c)?kv('Активная мощность',fmt(kva*c,2)+' кВт')+kv('Реактивная',fmt(kva*Math.sqrt(Math.max(0,1-c*c)),2)+' квар')+kv('Ток при 380 В (3 ф)',fmt(kva*1000/(Math.sqrt(3)*380),1)+' А'):kv('кВА → кВт: введите кВА',''))+kv('1 л.с.','0,7355 кВт');
+});
+tool(['u_dia'],()=>{const d=num($('u_dia').value);$('u_out2').innerHTML=isFinite(d)&&d>0?kv('Сечение жилы',fmt(Math.PI*d*d/4,2)+' мм²'):kv('Замерьте диаметр жилы штангенциркулем','')});
+
+/* ================== старт ================== */
+applyCalc();applyMotor();fillObjects();
+setMotorView('form');
+showTab(TITLES[settings.tab]?settings.tab:'calc');
 </script>
 </body>
 </html>
