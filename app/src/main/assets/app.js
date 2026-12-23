@@ -191,10 +191,11 @@ const SOURCES=[{name:'buxgalter.uz',url:'https://buxgalter.uz/publish/doc/text20
 const KNOWN=[{price:1100,label:'Предприятия и организации, группы I, II и IV — с 1 июня 2026 (постановление Кабмина № 243)',src:'Минэнерго Узбекистана'}];
 const strip=s=>s.replace(/<(script|style)[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;|&#160;/g,' ').replace(/&#?\w+;/g,' ').replace(/[\s\u00a0]+/g,' ').trim();
 function parseTariffs(html,src){
-  const out=[];
-  for(const tr of html.split(/<tr[\s>]/i).slice(1)){
+  const out=[],tab=html.split(/<table[\s>]/i).slice(1).map(t=>t.split(/<\/table>/i)[0]).find(t=>/к\s*вт/i.test(strip(t)));
+  if(!tab)return out;                                    // только первая таблица про кВт·ч: дальше идут прошлые годы, вода, тепло
+  for(const tr of tab.split(/<tr[\s>]/i).slice(1)){
     const row=tr.split(/<\/tr>/i)[0],cells=row.split(/<\/t[dh]>/i).map(strip).filter(Boolean),all=cells.join(' ');
-    if(!/групп|юрид|предприят|потребител/i.test(all)||/куб|газ|м3|м³/i.test(all))continue;
+    if(!/групп|юрид|предприят|потребител/i.test(all)||/куб|газ|м3|м³|гкал/i.test(all))continue;
     let price=NaN;                                       // цена — в последней ячейке, где есть подходящее число
     for(const c of cells.slice().reverse()){const m=/(?:^|\s)(\d{1,2} \d{3}|\d{3,4})(?:[.,]\d+)?(?= ?(?:сум|сўм|$|\())/i.exec(c);if(m){price=+m[1].replace(' ','');break}}
     if(!(price>=200&&price<=5000))continue;
