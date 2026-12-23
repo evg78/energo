@@ -10,9 +10,11 @@ import android.provider.OpenableColumns;
 import java.io.File;
 import java.io.FileNotFoundException;
 
-/** Минимальный провайдер для отправки файлов из кэша (PDF, CSV) в Telegram и др. */
+/** Минимальный провайдер для отправки файлов из кэша (PDF, Excel) и снимков с камеры в Telegram и др. */
 public class ShareProvider extends ContentProvider {
     public static final String AUTH = "uz.evg.energo.share";
+
+    static Uri uri(File f) { return Uri.parse("content://" + AUTH + "/" + Uri.encode(f.getName())); }
 
     private File file(Uri uri) {
         String name = new File(uri.getLastPathSegment() == null ? "" : uri.getLastPathSegment()).getName();
@@ -23,14 +25,15 @@ public class ShareProvider extends ContentProvider {
 
     @Override
     public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
-        return ParcelFileDescriptor.open(file(uri), ParcelFileDescriptor.MODE_READ_ONLY);
+        return ParcelFileDescriptor.open(file(uri), ParcelFileDescriptor.parseMode(mode));
     }
 
     @Override
     public String getType(Uri uri) {
         String n = file(uri).getName().toLowerCase();
         if (n.endsWith(".pdf")) return "application/pdf";
-        if (n.endsWith(".csv")) return "text/csv";
+        if (n.endsWith(".jpg")) return "image/jpeg";
+        if (n.endsWith(".xlsx")) return "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
         if (n.endsWith(".json")) return "application/json";
         return "application/octet-stream";
     }

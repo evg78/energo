@@ -1,23 +1,33 @@
 name: Build APK
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+      KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
     steps:
       - uses: actions/checkout@v4
+      - run: node --test tests/calc.test.js
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: gradle assembleDebug --no-daemon
-      - run: cp app/build/outputs/apk/debug/app-debug.apk Energo.apk
-      - uses: actions/upload-artifact@v4
-        with: { name: Energo-apk, path: Energo.apk }
-      - uses: softprops/action-gh-release@v2
+      - if: env.KEYSTORE_B64 != ''
+        run: echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/k.p12" && echo "KEYSTORE_FILE=$RUNNER_TEMP/k.p12" >> "$GITHUB_ENV"
+      - run: gradle assembleRelease --no-daemon
+      # без ключа APK не публикуется: сборка со случайной подписью не встанет поверх установленной
+      - if: env.KEYSTORE_B64 != ''
+        run: cp app/build/outputs/apk/release/app-release.apk Energo.apk
+      - if: env.KEYSTORE_B64 != ''
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
-          name: Расход энергии v${{ github.run_number }}
+          name: Электрик+ 3.0 (сборка ${{ github.run_number }})
           files: Energo.apk
           make_latest: true

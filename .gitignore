@@ -2,3 +2,7 @@
 build/
 app/build/
 local.properties
+*.p12
+*.jks
+out/
+node_modules/
