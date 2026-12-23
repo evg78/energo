@@ -1,0 +1,54 @@
+ua Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36 dark false
+тема после ночного режима: dark I1 80
+тема обратно: light
+PDF → mCurrentFocus=Window{368d682 u0 com.android.intentresolver/com.android.intentresolver.ChooserActivity}
+xlsx → mCurrentFocus=Window{c33d037 u0 com.android.intentresolver/com.android.intentresolver.ChooserActivity}
+save → mCurrentFocus=Window{947d917 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity}
+кнопка Save true
+сохранение: OK
+total 28
+-rw-rw---- 1 u0_a186 media_rw 22786 2026-12-23 06:23 backup.json
+
+camera → mCurrentFocus=Window{c54c170 u0 com.android.camera2/com.android.camera.CaptureActivity}
+кнопка Done true
+фото: pmxzqyzwd размер 29600
+тарифы 0 [128680,"\n\n\n\n\n\n\n\n\n    \n    \n    \n    \n\n\n\n\n\n\n    \n    \n        \n    \n\n    \n        \n    \n\n",[{"price":1100,"label":"Крупные промышленные предприятия и бюджетные организации (тарифная группа I) кВт ∙ ч 1 000 сум. 1 000 сум. 1 100 сум.","src":"s"},{"price":1100,"label":"Остальные организации (тарифная группа II и IV) кВт ∙ ч 900 сум. 1 000 сум. 1 100 сум.","src":"s"}]]
+тарифы 1 [108161,"<!DOCTYPE html>\n<html lang=\"ru\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta htt",[{"price":1100,"label":"I группа Алмалыкский горно-металлургический комбинат (АГМК), Навоийский горно-металлургический комбинат (НГМК), Узметкомбинат и входящие в его состав …","src":"s"},{"price":1000,"label":"II группа другие юридические лица 1 000 сум","src":"s"},{"price":650,"label":"III группа Бытовые потребители ( текущие тарифы на электроэнергию для населения ) 650 сум (соцнорма)","src":"s"},{"price":325,"label":"III группа Бытовые потребители, проживающие в многоквартирных домах и общежитиях, централизованно оборудованных электроплитами для пищеприготовления в…","src":"s"},{"price":1000,"label":"IV группа Электрическая энергия, расходуемая потребителями I и II тарифных групп в целях электронагрева для отопления, горячего водоснабжения и пищепр…","src":"s"}]]
+exit 0
+cache/share:
+total 300
+drwx--S--- 2 u0_a192 u0_a192_cache   4096 2026-12-23 06:24 .
+drwxrws--x 4 u0_a192 u0_a192_cache   4096 2026-12-23 06:23 ..
+-rw------- 1 u0_a192 u0_a192_cache  60066 2026-12-23 06:23 log.pdf
+-rw------- 1 u0_a192 u0_a192_cache 116793 2026-12-23 06:23 motor.pdf
+-rw------- 1 u0_a192 u0_a192_cache  81671 2026-12-23 06:23 rashod.pdf
+-rw------- 1 u0_a192 u0_a192_cache   9206 2026-12-23 06:23 zh.xlsx
+
+files/photos:
+total 64
+drwx------ 2 u0_a192 u0_a192  4096 2026-12-23 06:24 .
+drwxrwx--x 3 u0_a192 u0_a192  4096 2026-12-23 06:23 ..
+-rw------- 1 u0_a192 u0_a192 22198 2026-12-23 06:24 pmxzqyzwd.jpg
+-rw------- 1 u0_a192 u0_a192 16134 2026-12-23 06:23 ptest1.jpg
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Elektrik Plus
+V2 Signer: certificate SHA-256 digest: d1398c98f2c20d0cb1024b78706647b084dfd1949f78eca8aa05a39a85b420f0
+V2 Signer: certificate SHA-1 digest: ddf3227f207859e5acde3aefe31c4a1575169b92
+V2 Signer: certificate MD5 digest: d81c71a422d9418248d8bc306d8a022a
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 2ac5d914e120356b27d1854571ae09220fd180df9c243293e7710de0d84e1808
+V2 Signer: public key SHA-1 digest: acb526da96a832ee6684895893058eacfb97456c
+V2 Signer: public key MD5 digest: 23ac3a2bfc857d426f00391a2bc70cf9
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
