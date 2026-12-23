@@ -14,13 +14,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node --test tests/calc.test.js
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
       - if: env.KEYSTORE_B64 != ''
         run: echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/k.p12" && echo "KEYSTORE_FILE=$RUNNER_TEMP/k.p12" >> "$GITHUB_ENV"
-      - run: gradle assembleRelease --no-daemon
+      - run: |
+          for i in 1 2 3; do gradle assembleRelease --no-daemon > g.log 2>&1 && exit 0; tail -40 g.log; sleep 20; done
+          echo "::error::$(grep -A6 -E 'went wrong|error:' g.log | head -20 | tr '\n' ' ')"; exit 1
       # без ключа APK не публикуется: сборка со случайной подписью не встанет поверх установленной
       - if: env.KEYSTORE_B64 != ''
         run: cp app/build/outputs/apk/release/app-release.apk Energo.apk
