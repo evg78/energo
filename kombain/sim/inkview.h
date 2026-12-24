@@ -23,7 +23,7 @@ typedef struct ifont_s{char*name;int size;void*fd;}ifont;typedef int(*iv_handler
 #define KBD_NORMAL 0
 #define NET_CONNECTED 0x0f00
 #define NET_OK 0
-int ScreenWidth();int ScreenHeight();ifont*OpenFont(const char*,int,int);void CloseFont(ifont*);void SetFont(const ifont*,int);void DrawString(int,int,const char*);int StringWidth(const char*);void FillArea(int,int,int,int,int);void DrawLine(int,int,int,int,int);void ClearScreen();void FullUpdate();void PartialUpdate(int,int,int,int);void InkViewMain(iv_handler);void CloseApp();int QueryNetwork();int NetConnect2(const char*,int);void iv_sleepmode(int);void SetHardTimer(const char*,iv_timerproc,int);void SetWeakTimer(const char*,iv_timerproc,int);void ClearTimer(iv_timerproc);int GetBatteryPower();char*GetDeviceModel();char*GetSoftwareVersion();void OpenKeyboard(const char*,char*,int,int,iv_keyboardhandler);
+int ScreenWidth();int ScreenHeight();ifont*OpenFont(const char*,int,int);void CloseFont(ifont*);void SetFont(const ifont*,int);void DrawString(int,int,const char*);int StringWidth(const char*);void FillArea(int,int,int,int,int);void DrawLine(int,int,int,int,int);void ClearScreen();void FullUpdate();void PartialUpdate(int,int,int,int);void InkViewMain(iv_handler);void CloseApp();int QueryNetwork();int NetMgrPing(void);int NetConnect2(const char*,int);void iv_sleepmode(int);void SetHardTimer(const char*,iv_timerproc,int);void SetWeakTimer(const char*,iv_timerproc,int);void ClearTimer(iv_timerproc);int GetBatteryPower();char*GetDeviceModel();char*GetSoftwareVersion();void OpenKeyboard(const char*,char*,int,int,iv_keyboardhandler);
 #ifdef __cplusplus
 }
 #endif

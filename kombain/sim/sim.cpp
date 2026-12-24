@@ -24,7 +24,7 @@ void DrawString(int x,int y,const char*s){int o=oob;run(x,y,s,true);if(oob>o)fpr
 void FillArea(int x,int y,int w,int h,int c){for(int j=y;j<y+h;j++)for(int i=x;i<x+w;i++)P(i,j,c);}
 void DrawLine(int a,int b,int c,int d,int k){int n=std::max(abs(c-a),abs(d-b));for(int i=0;i<=n;i++)P(n?a+(c-a)*i/n:a,n?b+(d-b)*i/n:b,k);}
 void ClearScreen(){memset(fb,255,sizeof fb);}void FullUpdate(){nf++;}void PartialUpdate(int,int,int,int){np++;}
-int QueryNetwork(){return getenv("KB_OFF")?0:NET_CONNECTED;}int NetConnect2(const char*,int){return -11;}void iv_sleepmode(int){}
+int NetMgrPing(void){return 0;}int QueryNetwork(){return getenv("KB_OFF")?0:NET_CONNECTED;}int NetConnect2(const char*,int){return -11;}void iv_sleepmode(int){}
 struct Tm{iv_timerproc f;long t;};static std::vector<Tm>T;void ClearTimer(iv_timerproc f){for(size_t i=0;i<T.size();)if(T[i].f==f)T.erase(T.begin()+i);else i++;}void SetHardTimer(const char*,iv_timerproc f,int ms){ClearTimer(f);T.push_back({f,now()+ms});}void SetWeakTimer(const char*n,iv_timerproc f,int ms){SetHardTimer(n,f,ms);}
 int GetBatteryPower(){return 78;}char*GetDeviceModel(){return (char*)"PB634";}char*GetSoftwareVersion(){return (char*)"U634.6.10.3425";}void CloseApp(){quit=true;}
 static std::string kbt;static iv_keyboardhandler kh;static char*kb_;void OpenKeyboard(const char*,char*b,int,int,iv_keyboardhandler h){kh=h;kb_=b;}

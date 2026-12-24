@@ -39,7 +39,21 @@ def models():
 wk="== 27—30 мая ==\n\n[[Файл:3rd.jpg|right|120px|Портрет [[Добсон, Уильям|Уильяма Добсона]]]]\n* '''[[Комптон, Джеймс, 3-й граф Нортгемптон|Граф-роялист]]''' {{наилл}} после поражения в [[Английская революция|гражданской войне]] ушёл в переводчики.\n* '''[[Частная жизнь кота|Первый фильм]]''' «с [[Точка зрения|точки зрения]] кошки» был снят в 1944 году.\n* Во времена [[Империя Сун|династии Сун]] '''[[Китайский костяной шар|дьявольские шары]]''' {{наилл}} производились на [[Токарный станок|токарных станках]].\n* '''[[Самсоновский канал|Водный путь]]''' к [[Большой дворец (Петергоф)|Петергофскому дворцу]] несколько лет был противотанковым рвом.\n* Для борьбы с [[Лихорадка денге|лихорадкой, которую разносят комары]], '''[[Утарини, Ади|используют]]''' комаров же.\n* '''[[Икскуль|Общественную деятельницу]]''' ''(на илл.)'' [[Чехов, Антон Павлович|знаменитый русский писатель]] непочтительно называл «баронессой Выхухоль».\n{{-}}"
 dayx="24 декабря — 358-й день года.\n\n\n== Праздники и памятные дни ==\n\n\n=== Национальные ===\n Россия — День воинской славы\n\n\n== События ==\n\n\n=== До XIX века ===\n971 — Джаухар, основатель Каира, отражает нападение карматов.\n1790 — русские войска под командованием Суворова взяли крепость Измаил.\n\n\n=== XIX век ===\n"+''.join("%d — событие, о котором рассказывает статья, с достаточно длинным описанием для проверки переноса строк.\n"%y for y in range(1801,1830))+"\n\n== Родились ==\n\n1166 — Иоанн Безземельный.\n"
 art='<html><head><title>t</title><style>p{a:b}</style></head><body><nav><p>Меню меню меню меню меню меню меню меню меню меню меню</p></nav><form id="aspnetForm"><div class="wrap"><h1>Заголовок</h1><div class="text"><p>Первый абзац статьи: он достаточно длинный, чтобы программа приняла его за основной текст страницы.</p><script>if(a<b){document.write("<p>мусор</p>")}</script><p>Второй абзац со <a href="x">ссылкой</a> и&nbsp;неразрывным пробелом &laquo;в кавычках&raquo;, тоже длинный и содержательный.</p><h2>Подзаголовок внутри</h2><p>Третий абзац завершает статью. В нём говорится о том, что будет дальше и чего ждать жителям города.</p><ul><li>Пункт первый</li></ul></div><div class="side"><p>Реклама короткая</p><p>Читайте также: другая новость, довольно длинная строка про совсем другое событие</p></div></div></form><footer><p>Подвал сайта, контакты редакции, телефоны и прочее, что не относится к статье совсем</p></footer></body></html>'
+def met():
+    b=now.astimezone(D.timezone.utc).replace(minute=0,second=0,microsecond=0);ts=[];t=b
+    for i in range(90):
+        hourly=i<58
+        h=(t+D.timedelta(hours=5)).hour;T=-2+4.5*math.sin((h-9)/24*2*math.pi)
+        d={"instant":{"details":{"air_pressure_at_sea_level":1039.1,"air_temperature":round(T,1),"cloud_area_fraction":81.2,"relative_humidity":91.4,"wind_from_direction":227.5,"wind_speed":2.8,"ultraviolet_index_clear_sky":max(0,round(1.9*math.sin((h-6)/12*math.pi),1)) if 6<h<18 else 0.0}}}
+        sym="cloudy" if i<20 else "lightsnow" if i<30 else "partlycloudy_night" if h<8 or h>17 else "partlycloudy_day"
+        if hourly:d["next_1_hours"]={"summary":{"symbol_code":sym},"details":{"precipitation_amount":0.4 if sym=="lightsnow" else 0.0}}
+        if i<88:d["next_6_hours"]={"summary":{"symbol_code":sym},"details":{"precipitation_amount":1.2 if sym=="lightsnow" else 0.0}}
+        ts.append({"time":t.strftime('%Y-%m-%dT%H:%M:%SZ'),"data":d});t+=D.timedelta(hours=1 if hourly else 6)
+    return json.dumps({"type":"Feature","properties":{"meta":{},"timeseries":ts}})
+import os
+MODE=os.environ.get('MODE','')
 def answer(u):
+    if 'api.met.no' in u:return met()
     if 'air-quality' in u:return air
     if 'models=' in u:return models()
     if 'open-meteo' in u:return wx()
@@ -67,6 +81,12 @@ class S(http.server.BaseHTTPRequestHandler):
     def do_GET(s):
         u=U.unquote(s.path[1:]);code=200
         if 'uza.uz' in u:code=403
-        b=answer(u).encode();s.send_response(code);s.send_header('Content-Length',str(len(b)));s.end_headers();s.wfile.write(b)
+        if 'open-meteo.com' in u:
+            time.sleep(.4)
+            if 'limit' in MODE:code=429
+        if 'slow' in MODE:
+            if any(x in u for x in('tass','lenta.ru/rss/news','daryo','bing')):time.sleep(90)
+            else:time.sleep(1.2)
+        b=answer(u).encode() if code!=429 else b'{"reason":"Daily API request limit exceeded","error":true}';s.send_response(code);s.send_header('Content-Length',str(len(b)));s.end_headers();s.wfile.write(b)
     def log_message(s,*a):pass
-http.server.ThreadingHTTPServer(('127.0.0.1',8099),S).serve_forever()
+http.server.ThreadingHTTPServer(('0.0.0.0',8099),S).serve_forever()
