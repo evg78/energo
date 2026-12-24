@@ -1,4 +1,5 @@
-version=1.0
-sha256=e8d4e6ba93362cc989ea351a04ca210fa32a46b1995ccae168ddad3f6b2a5746
+version=1.1
+sha256=36195c2f143ee99505da8604907fe4edc1c7b93029a2166e5b82c1cef3eb4a93
 url=https://raw.githubusercontent.com/evg78/energo/pb/kombain.app
-new=Первая версия: ошибки станков, новости, погода, факты
+new=Исправлено возможное зависание при запуске
+new=Если программа застрянет, она сама закроется и покажет причину

@@ -6,7 +6,7 @@
 #include <unistd.h>
 #include <sys/stat.h>
 using std::min;using std::max;
-int W=1072,H=1448;const char*VER="1.0";str DIR_;
+int W=1072,H=1448;const char*VER="1.1";str DIR_;
 static std::vector<Hit>hits;static std::vector<std::unique_ptr<Scr>>st,trash;static std::map<int,ifont*>fonts;static int part=0;static bool fakeBold=false,boldKnown=false;static str note;
 static std::map<str,str>cfg;
 static void cfgSave(){str o;for(auto&x:cfg)o+=x.first+"="+x.second+"\n";writef(DIR_+"/settings.txt",o);}
@@ -57,11 +57,11 @@ void redraw(bool full){if(quiet){dAll=true;dFull|=full;return;}paint();if(full||
 void redrawArea(int y0,int y1){if(quiet){dy0=min(dy0,y0);dy1=max(dy1,y1);return;}paint();PartialUpdate(0,y0,W,y1-y0);}
 struct Batch{Batch(){quiet++;}~Batch(){if(--quiet)return;bool a=dAll,f=dFull;int y0=dy0,y1=dy1;dAll=dFull=false;dy0=1<<30;dy1=0;if(a)redraw(f);else if(y1>y0)redrawArea(y0,y1);}};
 void toast(const str&s){note=s;redraw();}
-static void tick(){if(!loading)return;Batch bb;std::vector<Resp>r;net::take(r);for(auto&x:r)got.push_back(std::move(x));if(net::active()){if(shown!=net::done()){shown=net::done();redrawArea(H-FT-170,H-FT-30);}SetHardTimer("kbnet",tick,350);return;}
+static void tick(){if(!loading)return;struct Wg{Wg(){stage("обработка загруженного");watch(60);}~Wg(){stage("работа");watch(0);}}wg;Batch bb;std::vector<Resp>r;net::take(r);for(auto&x:r)got.push_back(std::move(x));if(net::active()){if(shown!=net::done()){shown=net::done();redrawArea(H-FT-170,H-FT-30);}SetHardTimer("kbnet",tick,350);return;}
   net::take(r);for(auto&x:r)got.push_back(std::move(x));loading=false;iv_sleepmode(1);auto f=onDone;onDone=nullptr;std::vector<Resp>g;g.swap(got);if(f)f(g);redraw();}
 bool online(){return QueryNetwork()&NET_CONNECTED;}
 void load(const std::vector<Req>&r,const str&l,std::function<void(std::vector<Resp>&)>done){if(loading)return;if(r.empty()){toast("Не выбран ни один источник");return;}note.clear();
-  if(!online()){int e=NetConnect2(NULL,1);if(e!=NET_OK&&!online()){toast("Нет подключения к Wi-Fi. Показываю то, что сохранено.");return;}}
+  if(!online()){watch(0);stage("подключение Wi-Fi");int e=NetConnect2(NULL,1);stage("работа");watch(40);if(e!=NET_OK&&!online()){toast("Нет подключения к Wi-Fi. Показываю то, что сохранено.");return;}}
   lab=l;onDone=done;got.clear();loading=true;shown=-1;iv_sleepmode(0);net::start(r);redraw();SetHardTimer("kbnet",tick,300);}
 // ---- навигация
 void push(Scr*s){note.clear();st.emplace_back(s);redraw(st.size()==2);}
@@ -96,15 +96,16 @@ static void minute(){if(st.size()==1&&!loading)redrawArea(0,HD);SetWeakTimer("kb
 // ---- события
 static int px,py;static bool down=false;
 static void tap(int x,int y){if(loading){if(!hits.empty()){Hit&h=hits.back();if(x>=h.x&&x<h.x+h.w&&y>=h.y&&y<h.y+h.h)net::cancel();}return;}if(!note.empty()){note.clear();redraw();if(y>=toastY&&y<H-FT)return;}for(int i=hits.size()-1;i>=0;i--){Hit&h=hits[i];if(x>=h.x&&x<h.x+h.w&&y>=h.y&&y<h.y+h.h){Fn f=h.f;f();return;}}}
-static void initApp(){W=ScreenWidth();H=ScreenHeight();const char*e=getenv("KB_DIR");DIR_=e?e:"/mnt/ext1/system/config/kombain";mkdir(DIR_.c_str(),0755);str s;if(readf(DIR_+"/settings.txt",s))for(auto&l:split(s,'\n')){size_t p=l.find('=');if(p!=str::npos)cfg[l.substr(0,p)]=l.substr(p+1);}
-  net::init(DIR_);factsInit();st.emplace_back(new Home);SetWeakTimer("kbmin",minute,60000);}
-static int handler(int t,int a,int b){trash.clear();std::unique_ptr<Batch>bb;if(t==EVT_POINTERUP||t==EVT_KEYPRESS||t==EVT_KEYRELEASE)bb.reset(new Batch);if(loading&&(t==EVT_KEYPRESS||t==EVT_KEYRELEASE)){if(t==EVT_KEYPRESS&&a==IV_KEY_BACK)net::cancel();return 1;}switch(t){
+static void initApp(){stage("чтение настроек");W=ScreenWidth();H=ScreenHeight();str s;if(readf(DIR_+"/settings.txt",s))for(auto&l:split(s,'\n')){size_t p=l.find('=');if(p!=str::npos)cfg[l.substr(0,p)]=l.substr(p+1);}
+  net::init(DIR_);stage("загрузка фактов");factsInit();st.emplace_back(new Home);SetWeakTimer("kbmin",minute,60000);}
+static int handler2(int t,int a,int b){trash.clear();std::unique_ptr<Batch>bb;if(t==EVT_POINTERUP||t==EVT_KEYPRESS||t==EVT_KEYRELEASE)bb.reset(new Batch);if(loading&&(t==EVT_KEYPRESS||t==EVT_KEYRELEASE)){if(t==EVT_KEYPRESS&&a==IV_KEY_BACK)net::cancel();return 1;}switch(t){
   case EVT_INIT:initApp();return 0;
-  case EVT_SHOW:redraw(true);return 0;
+  case EVT_SHOW:{stage("первый экран");redraw(true);str p=guardStarted();stage("работа");if(!p.empty())toast("Прошлый раз: "+p+". Сфотографируйте это сообщение.");return 0;}
   case EVT_POINTERDOWN:px=a;py=b;down=true;return 1;
   case EVT_POINTERUP:if(down){down=false;int dx=a-px,dy=b-py;if(abs(dx)>140&&abs(dx)>abs(dy)*3/2){if(!st.empty()&&!loading)st.back()->page(dx<0?1:-1);}else if(abs(dx)<60&&abs(dy)<60)tap(px,py);}return 1;
   case EVT_KEYPRESS:switch(a){case IV_KEY_NEXT:case IV_KEY_NEXT2:case IV_KEY_RIGHT:st.back()->page(1);return 1;case IV_KEY_PREV:case IV_KEY_PREV2:case IV_KEY_LEFT:st.back()->page(-1);return 1;case IV_KEY_BACK:pop();return 1;case IV_KEY_HOME:case IV_KEY_MENU:return 1;}return 0;
   case EVT_KEYRELEASE:if(a==IV_KEY_MENU){if(st.size()>1)home();return 1;}if(a==IV_KEY_HOME){if(st.size()>1)home();else CloseApp();return 1;}return 0;
   case EVT_EXIT:net::cancel();ClearTimer(tick);ClearTimer(minute);for(auto&f:fonts)CloseFont(f.second);fonts.clear();return 0;}
   return 0;}
-int main(){InkViewMain(handler);return 0;}
+static int handler(int t,int a,int b){static int deep=0;if(!deep++)watch(isStarted()?40:15);int r=handler2(t,a,b);if(!--deep)watch(isStarted()?0:25);return r;}
+int main(){W=1072;H=1448;const char*e=getenv("KB_DIR");DIR_=e?e:"/mnt/ext1/system/config/kombain";mkdir(DIR_.c_str(),0755);guardInit(DIR_,e?DIR_:str("/mnt/ext1"));stage("включение InkView");watch(25);InkViewMain(handler);return 0;}

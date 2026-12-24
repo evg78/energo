@@ -25,6 +25,7 @@ void icon(int id,int x,int y,int s);
 void header(const str&title,const str&right="",Fn rf=Fn());
 void pager(int pg,int n,Scr*s,const str&a="",Fn fa=Fn(),const str&b="",Fn fb=Fn());
 void toast(const str&s);
+void stage(const char*s); void watch(int sec); void guardInit(const str&dir,const str&root); str guardStarted(); bool isStarted();
 void load(const std::vector<Req>&r,const str&label,std::function<void(std::vector<Resp>&)>done);
 bool online();
 // настройки
