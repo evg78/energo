@@ -1,0 +1,28 @@
+tap 300 880
+tap 500 1126
+wait 1500
+shot test/shots/31_dyk.pgm
+tap 500 700
+shot test/shots/31_dyk2.pgm
+tap 250 560
+wait 1200
+shot test/shots/34_wiki.pgm
+key 26
+tap 300 880
+tap 800 1240
+wait 1500
+shot test/shots/33_rnd.pgm
+tap 400 1390
+wait 1200
+shot test/shots/33_rnd2.pgm
+key 26
+tap 800 880
+tap 400 590
+wait 1500
+shot test/shots/42_upd.pgm
+key 26
+tap 800 650
+tap 500 1390
+key 27
+wait 1500
+shot test/shots/43_cancel.pgm

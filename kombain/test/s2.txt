@@ -1,0 +1,63 @@
+tap 300 650
+tap 900 860
+tap 200 1112
+shot test/shots/11_err3.pgm
+tap 200 860
+tap 900 986
+shot test/shots/12_err.pgm
+tap 500 300
+shot test/shots/13_errd.pgm
+tap 60 50
+tap 900 1390
+tap 500 860
+tap 500 1238
+tap 200 1112
+tap 200 986
+tap 500 300
+shot test/shots/14_errd2.pgm
+key 25
+tap 60 50
+tap 200 1390
+type датчик навоя давление
+shot test/shots/15_find.pgm
+tap 60 50
+tap 520 1390
+shot test/shots/16_all.pgm
+key 27
+key 27
+tap 800 650
+shot test/shots/20_hub.pgm
+tap 500 250
+shot test/shots/21_navoi.pgm
+tap 500 300
+wait 1500
+shot test/shots/22_art.pgm
+tap 60 50
+tap 380 150
+shot test/shots/23_uz.pgm
+swl
+tap 60 50
+tap 200 1130
+shot test/shots/24_topics.pgm
+tap 60 50
+tap 800 1130
+shot test/shots/25_src.pgm
+key 23
+tap 300 880
+shot test/shots/30_fact.pgm
+tap 500 1210
+wait 1500
+shot test/shots/31_dyk.pgm
+tap 500 700
+tap 300 1310
+wait 1500
+shot test/shots/32_day.pgm
+tap 60 50
+tap 800 1310
+wait 1500
+shot test/shots/33_rnd.pgm
+key 26
+tap 800 880
+shot test/shots/40_set.pgm
+tap 400 725
+shot test/shots/41_about.pgm

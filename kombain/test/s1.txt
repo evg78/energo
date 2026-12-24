@@ -1,0 +1,15 @@
+shot test/shots/01_home0.pgm
+tap 400 1390
+wait 6000
+shot test/shots/02_home1.pgm
+tap 1000 30
+tap 400 400
+shot test/shots/03_wx_now.pgm
+swl
+shot test/shots/04_wx_hours.pgm
+tap 550 150
+shot test/shots/05_wx_days.pgm
+tap 750 150
+shot test/shots/06_wx_air.pgm
+tap 950 150
+shot test/shots/07_wx_models.pgm

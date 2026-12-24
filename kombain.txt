@@ -1,0 +1,4 @@
+version=1.0
+sha256=e8d4e6ba93362cc989ea351a04ca210fa32a46b1995ccae168ddad3f6b2a5746
+url=https://raw.githubusercontent.com/evg78/energo/pb/kombain.app
+new=Первая версия: ошибки станков, новости, погода, факты
