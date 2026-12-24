@@ -19,7 +19,9 @@ void stage(const char*s){stg=s;}
 void watch(int sec){alarm(sec);}
 void guardInit(const str&dir,const str&root){snprintf(flagP,sizeof flagP,"%s/start.txt",dir.c_str());snprintf(logP,sizeof logP,"%s/kombain_log.txt",root.c_str());str s;if(readf(flagP,s))prev=trim(s);
   int fd=open(flagP,O_WRONLY|O_CREAT|O_TRUNC,0644);if(fd>=0){put(fd,"запуск не завершился, версия ");put(fd,VER);put(fd,"\n");fsync(fd);close(fd);}
+#ifdef __arm__
   struct rlimit r={350u<<20,350u<<20};setrlimit(RLIMIT_AS,&r); // не даём съесть всю память книги
+#endif
   struct sigaction a;memset(&a,0,sizeof a);a.sa_sigaction=die;a.sa_flags=SA_SIGINFO;for(int g:{SIGALRM,SIGSEGV,SIGBUS,SIGFPE,SIGABRT})sigaction(g,&a,0);}
 // первый экран показан: запуск удался
 str guardStarted(){if(started)return "";started=true;unlink(flagP);str p=prev;prev.clear();return p;}
